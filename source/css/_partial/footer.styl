@@ -1,0 +1,35 @@
+.footer {
+  .footer-inner {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-light);
+    
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      margin: 0 5px;
+      // 优化触摸体验
+      touch-action: manipulation;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      
+      &:hover {
+        color: var(--color-primary-dark);
+        text-decoration: underline;
+      }
+      
+      &:active {
+        transform: translateY(-1px);
+      }
+    }
+    
+    .powered-by, .theme-info {
+      display: inline-block;
+      margin: 0;
+    }
+  }
+}

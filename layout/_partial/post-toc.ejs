@@ -1,0 +1,85 @@
+<% if (theme.toc.enable && page.toc !== false) { %>
+<div class="post-toc-wrapper">
+  <nav class="post-toc">
+    <div class="toc-header">
+      <h3><%= __('post.toc') %></h3>
+    </div>
+    <div class="toc-content">
+      <%- toc(page.content, {
+        list_number: theme.toc.number,
+        max_depth: theme.toc.max_depth || 4,
+        min_depth: theme.toc.min_depth || 1,
+        class: 'toc',
+        anchor_class: 'toc-link'
+      }) %>
+    </div>
+  </nav>
+
+  <button class="toc-return-top" aria-label="<%= __('post.back_to_top') %>">
+    <svg class="toc-arrow-icon" viewBox="0 0 24 24">
+      <path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+(function() {
+  const tocLinks = document.querySelectorAll('.toc-link');
+  const headers = document.querySelectorAll('.post-body h1, h2, h3, h4');
+  const returnTop = document.querySelector('.toc-return-top');
+  let headerHeight = 60; // 根据实际header高度调整
+
+  // 平滑滚动
+  tocLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        window.scrollTo({
+          top: target.offsetTop - headerHeight,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  // 动态高亮
+  function updateActive() {
+    let currentActive = null;
+    const scrollY = window.scrollY + headerHeight;
+
+    headers.forEach(header => {
+      const headerTop = header.offsetTop;
+      if (scrollY >= headerTop - 100) {
+        currentActive = header.id;
+      }
+    });
+
+    tocLinks.forEach(link => {
+      link.parentElement.classList.toggle('active', 
+        link.getAttribute('href') === `#${currentActive}`);
+    });
+
+    returnTop.classList.toggle('visible', window.scrollY > 800);
+  }
+
+  // 性能优化
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateActive();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // 返回顶部
+  returnTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</div>
+<% } %>

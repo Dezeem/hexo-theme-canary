@@ -1,0 +1,370 @@
+// 歌词文章专用样式
+
+// 歌词文章容器
+.lyrics-post-container {
+  background-color: var(--color-bg);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      linear-gradient(45deg, var(--color-primary-light) 1px, transparent 1px),
+      linear-gradient(-45deg, var(--color-primary-light) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+// 歌词内容容器
+.lyrics-post-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+// 歌词内容样式
+.lyrics-content {
+  position: relative;
+  
+  // 添加音符装饰
+  &::before, &::after {
+    content: '\f001'; // 音符图标
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    font-size: 6em;
+    color: var(--color-primary);
+    opacity: 0.03;
+    z-index: 0;
+  }
+  
+  &::before {
+    top: 20px;
+    left: 20px;
+    transform: rotate(-15deg);
+  }
+  
+  &::after {
+    bottom: 20px;
+    right: 20px;
+    transform: rotate(15deg);
+  }
+  
+  .post-title {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 1.5em;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    }
+  }
+  
+  .post-meta {
+    text-align: center;
+    margin-bottom: 2em;
+    justify-content: center;
+  }
+}
+
+// 歌词正文样式
+// 打字机效果样式
+.lyrics-body {
+  font-family: 'Georgia', serif;
+  line-height: 2;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  
+  // 修改段落样式以适应歌词格式
+  p {
+    margin-bottom: 2em;
+    position: relative;
+    transition: transform 0.3s, color 0.3s;
+    line-height: 2.2; // 增加行高
+    
+    // 处理br标签，让每行歌词有更好的间距
+    br {
+      display: block;
+      content: "";
+      margin-top: 0.8em; // 每行歌词之间的间距
+    }
+    
+    // 歌词行悬停效果
+    .lyric-line {
+      display: block;
+      padding: 5px 0;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        color: var(--color-primary);
+        transform: translateY(-2px) scale(1.02);
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+    }
+  }
+  
+  // 为歌词添加特殊样式
+  h2, h3 {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 2em 0 1em;
+    position: relative;
+    display: inline-block;
+    
+    // 移除原有的左侧装饰
+    &::before {
+      display: none;
+    }
+    
+    // 添加下划线装饰
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    }
+  }
+  
+  // 歌词分段样式
+  blockquote {
+    border-left: none;
+    font-style: italic;
+    padding: 1em 2em;
+    margin: 2em 0;
+    background-color: rgba(0, 0, 0, 0.02);
+    border-radius: 8px;
+    position: relative;
+    
+    &::before, &::after {
+      content: '"';
+      font-family: 'Georgia', serif;
+      font-size: 3em;
+      position: absolute;
+      color: var(--color-primary-light);
+      opacity: 0.3;
+    }
+    
+    &::before {
+      top: -10px;
+      left: 10px;
+    }
+    
+    &::after {
+      bottom: -30px;
+      right: 10px;
+    }
+    
+    p {
+      margin-bottom: 0.8em;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+  
+  // 歌词强调部分
+  strong, em {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+  
+  // 歌词链接样式
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-primary);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+    
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  
+  // 歌词分隔线
+  hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-primary-light), transparent);
+    margin: 2em auto;
+    width: 50%;
+  }
+  
+  // 歌词列表样式
+  ul, ol {
+    text-align: left;
+    max-width: 600px;
+    margin: 1.5em auto;
+    
+    li {
+      margin-bottom: 0.8em;
+      position: relative;
+      padding-left: 1.5em;
+      
+      &::before {
+        content: '\f001'; // 音符图标
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        position: absolute;
+        left: 0;
+        color: var(--color-primary);
+        opacity: 0.7;
+        font-size: 0.8em;
+      }
+    }
+  }
+  
+  // 歌词图片样式
+  img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin: 2em auto;
+    display: block;
+    transition: transform 0.3s;
+    
+    &:hover {
+      transform: scale(1.02);
+    }
+  }
+}
+
+// 歌词页脚样式
+.lyrics-content .post-footer {
+  margin-top: 3em;
+  text-align: center;
+  
+  .post-tags {
+    justify-content: center;
+  }
+}
+
+// 暗黑模式适配
+[data-theme="dark"] .lyrics-post-container::before {
+  opacity: 0.05;
+}
+
+[data-theme="dark"] .lyrics-body {
+  blockquote {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+}
+
+// 4. 优化歌词页面的移动端适配
+
+// 移动端适配
+@media (max-width: 768px) {
+  .lyrics-post-container {
+    padding-top: 80px;
+  }
+  
+  .lyrics-content {
+    &::before, &::after {
+      font-size: 4em;
+    }
+    
+    .post-title {
+      font-size: 24px;
+      margin-bottom: 1em;
+      
+      &::after {
+        width: 80px;
+        bottom: -10px;
+      }
+    }
+  }
+  
+  .lyrics-body {
+    font-size: 16px;
+    
+    p {
+      margin-bottom: 1.2em;
+    }
+    
+    blockquote {
+      padding: 0.8em 1.5em;
+      margin: 1.5em 0;
+      
+      &::before, &::after {
+        font-size: 2em;
+      }
+      
+      &::before {
+        top: -5px;
+        left: 5px;
+      }
+      
+      &::after {
+        bottom: -20px;
+        right: 5px;
+      }
+    }
+    
+    h2, h3 {
+      margin: 1.5em 0 0.8em;
+    }
+    
+    ul, ol {
+      padding-left: 1em;
+    }
+  }
+}
+
+// 小屏幕手机适配
+@media (max-width: 480px) {
+  .lyrics-content {
+    &::before, &::after {
+      font-size: 3em;
+    }
+    
+    .post-title {
+      font-size: 22px;
+    }
+  }
+  
+  .lyrics-body {
+    font-size: 15px;
+    
+    blockquote {
+      padding: 0.8em 1em;
+    }
+  }
+}
+
+// 光标闪烁动画
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

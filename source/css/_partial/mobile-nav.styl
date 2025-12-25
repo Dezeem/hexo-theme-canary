@@ -1,0 +1,284 @@
+.mobile-nav-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 50px;
+  font-size: 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 99;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  // 添加触摸反馈
+  touch-action: manipulation;
+  // 确保足够的触摸目标大小
+  min-width: 44px;
+  min-height: 44px;
+  
+  @media (max-width: 768px) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  // 小屏幕优化
+  @media (max-width: 576px) {
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    font-size: 20px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 85%; // 调整为百分比宽度
+  max-width: 300px; // 设置最大宽度
+  height: 100vh;
+  background-color: var(--color-card-bg);
+  z-index: 200;
+  transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1); // 优化过渡效果
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto; // 确保内容可滚动
+  
+  &.active {
+    right: 0;
+  }
+  
+  // 小屏幕优化
+  @media (max-width: 576px) {
+    width: 90%;
+    max-width: 280px;
+  }
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mobile-nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--color-border);
+  
+  .logo {
+    font-size: 20px;
+    font-weight: bold;
+    
+    a {
+      color: var(--color-text);
+    }
+  }
+  
+  .mobile-nav-close {
+    background: none;
+    border: none;
+    color: var(--color-text);
+    font-size: 20px;
+    cursor: pointer;
+    width: 44px;  // 增加触摸目标尺寸
+    height: 44px; // 增加触摸目标尺寸
+    min-width: 44px; // 确保最小触摸目标尺寸
+    min-height: 44px; // 确保最小触摸目标尺寸
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    // 优化触摸体验
+    touch-action: manipulation;
+    
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    &:active {
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+  }
+  
+  // 小屏幕优化
+  @media (max-width: 576px) {
+    padding: 15px;
+    
+    .logo {
+      font-size: 18px;
+    }
+    
+    .mobile-nav-close {
+      font-size: 18px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+}
+
+.mobile-menu {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    
+    li {
+      margin-bottom: 15px;
+      
+      a {
+        color: var(--color-text);
+        font-size: 18px;
+        display: block;
+        padding: 15px 20px; // 增加内边距使点击区域更大
+        border-radius: 8px; // 添加圆角
+        border-bottom: 1px solid var(--color-border);
+        transition: all 0.2s ease;
+        // 优化触摸体验
+        touch-action: manipulation;
+        user-select: none;
+        // 确保足够的触摸目标大小
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        
+        &:hover, &:active, &:focus {
+          color: var(--color-primary);
+          background-color: rgba(0, 0, 0, 0.03); // 添加背景色变化
+          transform: translateX(5px); // 添加移动效果
+        }
+      }
+    }
+  }
+  
+  // 小屏幕优化
+  @media (max-width: 576px) {
+    padding: 15px;
+    
+    ul li {
+      margin-bottom: 12px;
+      
+      a {
+        font-size: 16px;
+        padding: 12px 15px;
+        min-height: 40px;
+      }
+    }
+  }
+}
+
+// 添加遮罩层
+.mobile-nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 199;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.mobile-nav-footer {
+  padding: 20px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  .language-switch {
+    .lang-btn {
+      margin-right: 10px;
+      font-size: 14px;
+      opacity: 0.7;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: all 0.2s;
+      
+      &.active {
+        opacity: 1;
+        font-weight: bold;
+        background-color: var(--color-primary);
+        color: white;
+      }
+      
+      &:last-child {
+        margin-right: 0;
+      }
+      
+      &:hover {
+        opacity: 1;
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+  
+  #mobile-theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--color-text);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+  }
+  
+  // 小屏幕优化
+  @media (max-width: 576px) {
+    padding: 15px;
+    
+    .language-switch {
+      .lang-btn {
+        font-size: 13px;
+        padding: 5px 10px;
+        margin-right: 8px;
+      }
+    }
+    
+    #mobile-theme-toggle {
+      font-size: 16px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}

@@ -1,0 +1,344 @@
+// 平板电脑
+@media (max-width: 992px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  .header-inner {
+    height: 60px;
+  }
+  
+  .profile-section {
+    height: auto;
+    padding: 80px 0;
+  }
+  
+  .post-container {
+    padding-top: 100px;
+  }
+  
+  .post-content {
+    padding: 30px;
+  }
+  
+  .post-title {
+    font-size: 28px;
+  }
+  
+  .post-main {
+    flex: 0 0 80%; // 平板上稍微宽一些
+    max-width: 80%;
+  }
+}
+
+// 手机
+@media (max-width: 768px) {
+  // 移动端触摸体验优化
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+
+    // 增加触摸目标最小尺寸
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .container {
+    padding: 0 10px;
+  }
+  
+  .header-inner {
+    height: 55px;
+    padding: 0 10px;
+  }
+  
+  .logo {
+    font-size: 20px;
+  }
+  
+  .main-nav {
+    display: none;
+  }
+  
+  .profile-section {
+    padding: 60px 0;
+  }
+  
+  .post-container {
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+  
+  .post-inner {
+    flex-direction: column;
+  }
+  
+  .post-main {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .post-content {
+    padding: 20px;
+    border-radius: 8px;
+  }
+  
+  .post-title {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+  
+  .post-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .post-meta-item {
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+  
+  .post-body {
+    // 优化正文字体大小和行高以提高可读性
+    font-size: 16px;
+    line-height: 1.7;
+    
+    h1, h2, h3, h4, h5, h6 {
+      margin: 1.6em 0 0.9em;
+      font-size: 1.25em;  // 稍微增大标题字体
+      line-height: 1.4;   // 优化标题行高
+      padding-left: 0.8em;
+    }
+    
+    p {
+      margin: 1.2em 0;     // 增加段落间距
+      font-size: 1em;
+      line-height: 1.7;   // 优化行高
+    }
+    
+    img {
+      margin: 1.5em auto;
+      border-radius: 6px;
+    }
+    
+    blockquote {
+      margin: 1.6em 0;     // 增加引用块间距
+      padding: 1.2em 1em;  // 优化内边距
+      line-height: 1.6;    // 优化引用块行高
+    }
+    
+    pre {
+      margin: 1.6em 0;     // 增加代码块间距
+      padding: 1.2em 1em;  // 优化内边距
+      border-radius: 6px;
+      line-height: 1.5;    // 优化代码块行高
+      font-size: 0.9em;    // 稍微减小代码字体以适应屏幕
+    }
+    
+    ul, ol {
+      margin: 0.6em 0 1.3em 1.8em;  // 优化列表间距
+      line-height: 1.7;             // 优化列表行高
+    }
+    
+    li {
+      margin-bottom: 0.6em;         // 增加列表项间距
+    }
+  }
+  
+  .post-nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .post-nav-item {
+    flex: 0 0 100%;
+    padding: 1em;
+  }
+  
+  .footer-inner {
+    padding: 20px 10px;
+    text-align: center;
+  }
+  
+  .footer-links {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .language-switch {
+    margin-left: 0;
+    margin-top: 15px;
+  }
+}
+
+// 小屏手机
+@media (max-width: 576px) {
+  .header-inner {
+    height: 50px;
+  }
+  
+  .logo {
+    font-size: 18px;
+  }
+  
+  .profile-section {
+    padding: 50px 0;
+  }
+  
+  .post-container {
+    padding-top: 70px;
+    padding-bottom: 50px;
+  }
+  
+  .post-content {
+    padding: 15px;
+  }
+  
+  .post-title {
+    font-size: 20px;
+  }
+  
+  .post-body {
+    // 进一步优化小屏设备的可读性
+    font-size: 15px;
+    line-height: 1.7;
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-size: 1.15em;    // 稍微增大标题字体
+      line-height: 1.4;     // 优化行高
+      padding-left: 0.6em;
+    }
+    
+    p {
+      margin: 1.3em 0;      // 增加段落间距
+      line-height: 1.75;    // 优化行高
+    }
+    
+    img {
+      border-radius: 4px;
+    }
+    
+    blockquote {
+      margin: 1.7em 0;      // 增加引用块间距
+      padding: 1em;         // 优化内边距
+      line-height: 1.65;    // 优化行高
+    }
+    
+    pre {
+      font-size: 12px;
+      padding: 0.8em;
+      line-height: 1.5;     // 优化代码块行高
+    }
+    
+    ul, ol {
+      margin: 0.7em 0 1.4em 1.5em;  // 优化列表间距
+      line-height: 1.75;            // 优化列表行高
+    }
+    
+    li {
+      margin-bottom: 0.5em;         // 调整列表项间距
+    }
+  }
+  
+  .copy-code-btn {
+    font-size: 10px;
+    padding: 4px 8px;
+    top: 5px;
+    right: 5px;
+  }
+  
+  .back-to-top-post {
+    width: 40px;
+    height: 40px;
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .back-to-top-post i {
+    font-size: 16px;
+  }
+}
+
+// 首页响应式样式
+@media (max-width: 768px) {
+  // 个人资料部分
+  .profile-inner {
+    padding: 0 10px;
+  }
+  
+  .profile-details {
+    text-align: center;
+  }
+  
+  .profile-stats {
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+  }
+  
+  .stat-item {
+    width: 100%;
+  }
+  
+  .social-links {
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .social-link {
+    font-size: 20px;
+  }
+  
+  // 文章列表部分
+  .posts-section-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .post-item {
+    padding: 15px 10px;
+    margin-bottom: 15px;
+  }
+  
+  .post-title {
+    font-size: 18px;
+    margin: 10px 0;
+    line-height: 1.4;  // 优化标题行高
+  }
+  
+  .post-excerpt {
+    font-size: 15px;     // 增大预览文字字体
+    line-height: 1.7;    // 优化行高以提高可读性
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    margin: 12px 0;      // 优化间距
+  }
+  
+  .post-tags {
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+  }
+  
+  .post-tag {
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 15px;
+  }
+  
+  // 分页部分
+  .pagination {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+  }
+  
+  .pagination a {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}

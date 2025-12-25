@@ -1,0 +1,54 @@
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo">
+        <a href="<%- url_for('/') %>">Dezeem</a>
+      </div>
+      
+      <nav class="main-nav">
+        <ul>
+          <% for (let i in theme.menu) { %>
+            <li><a href="<%- url_for(theme.menu[i]) %>"><%= __('menu.' + i) %></a></li>
+          <% } %>
+        </ul>
+      </nav>
+      
+      <div class="header-right">
+        <!-- 语言切换 -->
+        <!-- <div class="language-switch">
+          <a href="javascript:void(0);" class="lang-btn" data-lang="zh-CN">中文</a>
+          <span class="separator">|</span>
+          <a href="javascript:void(0);" class="lang-btn" data-lang="en">EN</a>
+        </div> -->
+        
+        <!-- 暗黑模式切换 -->
+        <div class="theme-switch">
+          <button id="theme-toggle" aria-label="Toggle Dark Mode">
+            <i class="fas fa-moon dark-icon"></i>
+            <i class="fas fa-sun light-icon"></i>
+          </button>
+        </div>
+        
+        <!-- 搜索按钮 -->
+        <div class="search-btn">
+          <i class="fas fa-search"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 搜索框 -->
+  <div class="search-container">
+    <div class="container">
+      <form class="search-form">
+        <input type="text" class="search-input" placeholder="<%= __('menu.search') %>">
+        <button type="submit" class="search-submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+      <button class="search-close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+</header>

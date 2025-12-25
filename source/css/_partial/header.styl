@@ -1,0 +1,359 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-header-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  transition: background-color 0.3s;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  
+  a {
+    color: var(--color-text);
+    
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.main-nav {
+  padding-right: 2em;
+  ul {
+    display: flex;
+    list-style: none;
+    
+    li {
+      margin-left: 30px;
+      
+      a {
+        color: var(--color-text);
+        font-weight: 600;
+        font-size: 1.2em; // 添加分号
+        text-decoration: none; // 移除下划线
+        // 优化触摸体验
+        touch-action: manipulation;
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+          color: var(--color-primary);
+          text-decoration: none; // 确保鼠标悬停时不出现下划线
+        }
+        
+        &:active {
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+}
+
+// 为标题添加额外的滚动空间
+h1, h2, h3, h4, h5, h6 {
+  scroll-margin-top: 80px; // 根据 header 的高度调整
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 20px;
+  
+  .lang-btn {
+    color: var(--color-text);
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    
+    &:hover {
+      background-color: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    
+    &.active {
+      color: var(--color-primary);
+      font-weight: bold;
+      background-color: var(--color-primary-light);
+    }
+  }
+  
+  .separator {
+    margin: 0 5px;
+    color: var(--color-text-light);
+  }
+}
+
+// 移动端样式优化
+@media (max-width: 768px) {
+  .mobile-nav-footer {
+    .language-switch {
+      margin: 15px 0;
+      justify-content: center;
+      
+      .lang-btn {
+        padding: 8px 15px;
+        margin: 0 5px;
+        border-radius: 4px;
+      }
+    }
+  }
+}
+
+.theme-switch {
+  margin-right: 20px;
+  
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--color-text);
+    
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+  
+  .dark-icon {
+    display: block;
+  }
+  
+  .light-icon {
+    display: none;
+  }
+}
+
+[data-theme="dark"] {
+  .theme-switch {
+    .dark-icon {
+      display: none;
+    }
+    
+    .light-icon {
+      display: block;
+    }
+  }
+}
+
+.search-btn {
+  cursor: pointer;
+  font-size: 18px;
+  
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.search-container
+  position: fixed
+  top: 0
+  left: 0
+  width: 100vw
+  height: 100vh
+  background: rgba(30, 34, 44, 0.98)
+  z-index: 2000
+  display: flex
+  align-items: center
+  justify-content: center
+  opacity: 0
+  pointer-events: none
+  transition: opacity 0.3s, transform 0.3s
+  transform: scale(0.98)
+
+  &.active
+    opacity: 1
+    pointer-events: auto
+    transform: scale(1)
+
+  .container
+    width: 100%
+    max-width: 650px
+    background: rgba(255,255,255,0.08)
+    border-radius: 16px
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37)
+    padding: 40px 32px 32px 32px
+    position: relative
+    backdrop-filter: blur(8px)
+    border: 1px solid rgba(255,255,255,0.1)
+    animation: containerFadeIn 0.4s ease-out
+
+  .search-form
+    width: 100%
+    position: relative
+
+  .search-input
+    width: 100%
+    padding: 18px 24px
+    font-size: 20px
+    background: rgba(255,255,255,0.15)
+    border: none
+    border-radius: 12px
+    color: #fff
+    outline: none
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15)
+    transition: all 0.3s
+    letter-spacing: 0.5px
+
+    &::placeholder
+      color: rgba(255,255,255,0.6)
+      opacity: 1
+
+    &:focus
+      background: rgba(255,255,255,0.22)
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2)
+      transform: translateY(-2px)
+
+  .search-submit
+    position: absolute
+    right: 12px
+    top: 50%
+    transform: translateY(-50%)
+    background: none
+    border: none
+    color: #fff
+    font-size: 22px
+    cursor: pointer
+    opacity: 0.7
+    transition: all 0.2s
+
+    &:hover
+      opacity: 1
+      transform: translateY(-50%) scale(1.1)
+
+  .search-close
+    position: absolute
+    top: 18px
+    right: 18px
+    background: none
+    border: none
+    color: #fff
+    font-size: 28px
+    cursor: pointer
+    opacity: 0.7
+    transition: all 0.2s
+    width: 40px
+    height: 40px
+    display: flex
+    align-items: center
+    justify-content: center
+    border-radius: 50%
+
+    &:hover
+      opacity: 1
+      background: rgba(255,255,255,0.1)
+
+  .search-results
+    margin-top: 28px
+    max-height: 50vh
+    overflow-y: auto
+    background: rgba(255,255,255,0.08)
+    border-radius: 12px
+    padding: 18px
+    scrollbar-width: thin
+    scrollbar-color: rgba(255,255,255,0.3) transparent
+
+    &::-webkit-scrollbar
+      width: 6px
+
+    &::-webkit-scrollbar-track
+      background: transparent
+
+    &::-webkit-scrollbar-thumb
+      background-color: rgba(255,255,255,0.3)
+      border-radius: 6px
+
+  .search-result-item
+    margin-bottom: 20px
+    padding-bottom: 16px
+    border-bottom: 1px solid rgba(255,255,255,0.08)
+    transition: transform 0.2s
+    position: relative
+    overflow: hidden
+
+    &:last-child
+      margin-bottom: 0
+      padding-bottom: 0
+      border-bottom: none
+
+    &:hover
+      transform: translateX(5px)
+      background: rgba(255,255,255,0.06)
+      padding: 12px
+      margin: -12px -12px 8px -12px
+      border-radius: 8px
+
+    &::before
+      content: ''
+      position: absolute
+      left: -10px
+      top: 0
+      height: 100%
+      width: 3px
+      background: var(--color-primary)
+      opacity: 0
+      transition: all 0.2s
+
+    &:hover::before
+      opacity: 1
+      left: 0
+
+  .search-result-title
+    color: #fff
+    font-size: 18px
+    font-weight: 600
+    margin-bottom: 8px
+    display: block
+    text-decoration: none
+    transition: color 0.2s
+
+    &:hover
+      color: var(--color-primary)
+
+  .search-result-excerpt
+    color: #e0e0e0
+    font-size: 15px
+    margin-top: 4px
+    line-height: 1.5
+
+  .no-results
+    color: #bbb
+    text-align: center
+    padding: 30px 0
+    font-size: 16px
+    font-style: italic
+
+  .highlight-text
+    color:rgb(0, 123, 255)
+    padding: 0 2px
+    border-radius: 3px
+    font-weight: bold
+
+// 添加动画
+@keyframes containerFadeIn
+  0%
+    opacity: 0
+    transform: translateY(-20px)
+  100%
+    opacity: 1
+    transform: translateY(0)

@@ -1,0 +1,19 @@
+<div class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="copyright">
+        © <%= new Date().getFullYear() %> <%= config.author || config.title %>
+        <span class="powered-by">
+          Powered by<a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a>
+        </span>
+        <span class="theme-info">
+          | Theme
+          <a href="https://github.com/dezeem/hexo-theme-canary" target="_blank" rel="noopener">Canary</a>
+        </span>
+      </div>
+      <% if (theme.footer.content) { %>
+        <div class="footer-content"><%- theme.footer.content %></div>
+      <% } %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,820 @@
+.home-container {
+  padding-top: 70px; // 为固定的头部留出空间
+}
+
+// 非首页的文章列表需要更多顶部间距
+.home-container .posts-section:first-child {
+  padding-top: 50px; // 当个人介绍栏目不存在时，增加顶部间距
+}
+
+// 个人介绍部分 - 优化后的简约横向布局
+.profile-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px;
+  background-color: #f8f9fa; // 添加一个非常浅的灰色背景以增加层次
+  transition: background-color 0.3s;
+}
+
+[data-theme="dark"] .profile-section {
+  background-color: #2c2c2c; // 为暗色模式适配背景色
+}
+
+.profile-inner {
+  display: flex;
+  align-items: center;
+  max-width: 850px;
+  width: 100%;
+  background-color: var(--color-background);
+  padding: 40px; // 增加内边距
+  border-radius: 12px; // 添加圆角
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08); // 添加柔和的阴影
+  border: 1px solid var(--color-border);
+  transition: all 0.3s;
+}
+
+.avatar {
+  width: 140px;
+  height: 140px;
+  min-width: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 50px;
+  border: 4px solid var(--color-primary);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+    &:hover {
+      transform: scale(1.05); // 添加微妙的悬停放大效果
+    }
+  }
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--color-text);
+}
+
+.bio {
+  font-size: 17px;
+  color: var(--color-text-light);
+  margin: 0 0 25px;
+  line-height: 1.7;
+}
+
+.profile-stats {
+  display: flex;
+  margin: 0 0 25px;
+
+  .stat-item {
+    a {
+      display: flex;
+      align-items: baseline;
+      margin-right: 30px;
+      color: var(--color-text);
+      text-decoration: none;
+      transition: color 0.3s;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+
+    .stat-count {
+      font-size: 22px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .stat-label {
+      font-size: 15px;
+      color: var(--color-text-light);
+    }
+  }
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+
+  .social-link {
+    margin-right: 18px;
+    font-size: 24px;
+    color: var(--color-text-light);
+    transition: color 0.3s, transform 0.3s;
+
+    &:hover {
+      color: var(--color-primary);
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .profile-section {
+    padding: 40px 20px;
+  }
+  .profile-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+  }
+
+  .avatar {
+    margin-right: 0;
+    margin-bottom: 25px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile-details {
+    align-items: center;
+  }
+
+  .profile-stats {
+    justify-content: center;
+    .stat-item a {
+      margin: 0 15px;
+    }
+  }
+
+  .social-links {
+    justify-content: center;
+    .social-link {
+      margin: 0 12px;
+    }
+  }
+}
+
+// 文章列表部分
+.posts-section {
+  padding: 20px 0;
+  background-color: var(--color-bg-alt); // 添加背景色
+  position: relative;
+  
+  // 添加装饰元素
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+    opacity: 0.7;
+  }
+}
+
+.posts-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 10px; // 在小屏幕上添加内边距
+}
+
+// 文章列表标题
+.posts-section-title {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-heading);
+  position: relative;
+  
+  &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-primary);
+    margin: 15px auto 0;
+    border-radius: 3px;
+  }
+}
+
+.post-item {
+  margin-bottom: 20px;
+  padding: 20px 15px;
+  background-color: var(--color-card-bg);
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+  border-left: 3px solid var(--color-primary-light);
+  // 优化触摸体验
+  touch-action: manipulation;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-left-color: var(--color-primary);
+  }
+  
+  // 移动端触摸反馈
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+.post-date {
+  font-size: 14px;
+  color: var(--color-text-light);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  
+  &::before {
+    content: '\f073'; // 日历图标
+    font-family: 'Font Awesome 5 Free';
+    margin-right: 6px;
+    font-weight: 900;
+    font-size: 12px;
+    color: var(--color-primary);
+  }
+}
+
+.post-title {
+  font-size: 20px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  
+  a {
+    color: var(--color-heading);
+    transition: color 0.2s;
+    position: relative;
+    display: inline;
+    background-image: linear-gradient(transparent calc(100% - 2px), var(--color-primary-light) 2px);
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s;
+    
+    &:hover {
+      color: var(--color-primary);
+      background-size: 100% 100%;
+    }
+  }
+}
+
+// 文章预览样式
+.post-excerpt {
+  margin: 12px 0;
+  color: var(--color-text);
+  opacity: 0.85;
+  font-size: 15px;        // 增大预览文字字体
+  line-height: 1.7;       // 优化行高以提高可读性
+  position: relative;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-border);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  
+  // 添加渐变效果
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 30%;
+    height: 1.6em;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--color-card-bg) 80%);
+    pointer-events: none;
+  }
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  
+  .post-tag {
+    margin-right: 10px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: var(--color-primary);
+    opacity: 0.8;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    
+    &::before {
+      content: '#';
+      margin-right: 2px;
+      font-weight: bold;
+    }
+    
+    &:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// 分页
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+  
+  a {
+    padding: 8px 16px;
+    background-color: var(--color-card-bg);
+    border-radius: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    border: 1px solid var(--color-border);
+    font-weight: 500;
+    font-size: 14px;
+    
+    &:hover {
+      transform: translateY(-2px);
+      background-color: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+  }
+}
+
+// 暗色模式适配
+[data-theme="dark"] .post-excerpt::after {
+  background: linear-gradient(to right, rgba(30, 30, 30, 0), var(--color-card-bg) 80%);
+}
+
+// 电影风格的个人介绍部分
+.profile-section.movie-style {
+  height: 100vh;
+  background-color: #fff;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.container-fluid {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 30px;
+}
+
+.profile-inner.movie-style {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto; // 修正：移除左边距，使用auto居中
+  background-color: #fff;
+  padding: 60px 20px;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  position: relative;
+  overflow: visible;
+  
+  // 移除原有的卡片边缘发光效果
+  &::after {
+    display: none;
+  }
+}
+
+// 电影台词样式
+.movie-quote {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  max-width: 800px;
+  margin-left: auto; // 修正：确保居中
+  margin-right: auto; // 修正：确保居中
+  
+  &::before, &::after {
+    content: '"';
+    font-size: 60px;
+    font-family: Georgia, serif;
+    position: absolute;
+    color: rgba(0, 0, 0, 0.1);
+    line-height: 1;
+  }
+  
+  &::before {
+    top: -20px;
+    left: -30px;
+  }
+  
+  &::after {
+    bottom: -50px;
+    right: -30px;
+    transform: rotate(180deg);
+  }
+  
+  .quote-text {
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    color: #000;
+  }
+  
+  .quote-source {
+    font-size: 18px;
+    color: #555;
+    text-align: right;
+    font-weight: 500;
+  }
+}
+
+// 个人内容布局
+.profile-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  @media (max-width: 992px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+// 修改头像样式
+.profile-inner.movie-style .avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  border: 4px solid #000;
+  margin: 0 60px 0 0; // 保持右边距
+  margin-top: 0; // 修正：移除负边距
+  background-color: #fff;
+  position: relative;
+  z-index: 2;
+  
+  @media (max-width: 992px) {
+    margin: 0 0 30px 0;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(45deg, #000, transparent, #000);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    animation: rotate 6s linear infinite;
+  }
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+    filter: grayscale(20%);
+    
+    &:hover {
+      transform: scale(1.1);
+      filter: grayscale(0%);
+    }
+  }
+}
+
+// 修改个人信息样式
+.profile-info {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  max-width: 600px;
+  
+  @media (max-width: 992px) {
+    text-align: center;
+  }
+  
+  .name {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #000;
+    font-weight: 700;
+    text-shadow: none;
+    position: relative;
+    display: inline-block;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #000;
+    }
+  }
+  
+  .bio {
+    font-size: 20px;
+    color: #333;
+    opacity: 0.9;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+}
+
+// 修改统计信息样式
+.profile-stats {
+  display: flex;
+  margin: 25px 0;
+  
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
+  
+  .stat-item {
+    margin: 0 25px 0 0;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: #000;
+      transition: width 0.3s, left 0.3s;
+    }
+    
+    &:hover::after {
+      width: 100%;
+      left: 0;
+    }
+    
+    .stat-count {
+      font-size: 28px;
+      font-weight: bold;
+      color: #000;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: #555;
+    }
+  }
+}
+
+// 修改个人标签样式
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
+  
+  .profile-tag {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #000;
+    padding: 5px 12px;
+    margin: 0 10px 10px 0;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: all 0.3s;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    
+    &:hover {
+      background-color: #000;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// 修改社交链接样式
+.social-links {
+  display: flex;
+  margin-top: 15px;
+  
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
+  
+  .social-link {
+    margin: 0 15px 0 0;
+    font-size: 22px;
+    color: #000;
+    opacity: 0.7;
+    transition: all 0.3s;
+    
+    &:hover {
+      opacity: 1;
+      color: #000;
+      transform: translateY(-5px);
+    }
+  }
+}
+
+// 电影装饰元素
+.movie-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  
+  .film-strip {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 30px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 15px,
+      rgba(0, 0, 0, 0.1) 15px,
+      rgba(0, 0, 0, 0.1) 30px
+    );
+    
+    &.left {
+      left: 0;
+    }
+    
+    &.right {
+      right: 0;
+    }
+  }
+}
+
+// 添加电影风格动画
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// 响应式调整
+@media (max-width: 768px) {
+  .movie-quote {
+    margin-bottom: 40px;
+    
+    .quote-text {
+      font-size: 22px;
+    }
+    
+    .quote-source {
+      font-size: 16px;
+    }
+    
+    &::before, &::after {
+      font-size: 40px;
+    }
+    
+    &::before {
+      top: -15px;
+      left: -15px;
+    }
+    
+    &::after {
+      bottom: -40px;
+      right: -15px;
+    }
+  }
+  
+  .profile-inner.movie-style {
+    padding: 40px 15px;
+  }
+  
+  .avatar {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .profile-info .name {
+    font-size: 32px;
+  }
+  
+  .profile-info .bio {
+    font-size: 18px;
+  }
+}
+
+// 2. 添加暗黑模式适配
+// 暗黑模式适配 - 电影风格
+[data-theme="dark"] .profile-section.movie-style {
+  background-color: #121212;
+  color: #fff;
+}
+
+[data-theme="dark"] .profile-inner.movie-style {
+  background-color: #121212;
+}
+
+[data-theme="dark"] .movie-quote {
+  .quote-text {
+    color: #fff;
+  }
+  
+  .quote-source {
+    color: #aaa;
+  }
+  
+  &::before, &::after {
+    color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+[data-theme="dark"] .profile-inner.movie-style .avatar {
+  border-color: #fff;
+  background-color: #222;
+  
+  &::after {
+    background: linear-gradient(45deg, #fff, transparent, #fff);
+  }
+}
+
+[data-theme="dark"] .profile-inner.movie-style .profile-info {
+  .name {
+    color: #fff;
+    
+    &::after {
+      background: #fff;
+    }
+  }
+  
+  .bio {
+    color: #ccc;
+  }
+}
+
+[data-theme="dark"] .profile-inner.movie-style .profile-stats {
+  .stat-item {
+    &::after {
+      background-color: #fff;
+    }
+    
+    .stat-count {
+      color: #fff;
+    }
+    
+    .stat-label {
+      color: #aaa;
+    }
+  }
+}
+
+[data-theme="dark"] .profile-inner.movie-style .profile-tags {
+  .profile-tag {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+    
+    &:hover {
+      background-color: #fff;
+      color: #000;
+    }
+  }
+}
+
+[data-theme="dark"] .profile-inner.movie-style .social-links {
+  .social-link {
+    color: #fff;
+    
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+[data-theme="dark"] .movie-decoration {
+  .film-strip {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 15px,
+      rgba(255, 255, 255, 0.1) 15px,
+      rgba(255, 255, 255, 0.1) 30px
+    );
+  }
+}

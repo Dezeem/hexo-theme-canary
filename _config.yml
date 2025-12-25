@@ -1,0 +1,149 @@
+# 网站基本信息
+title: Canary Blog
+subtitle: 简约的博客主题
+description: 基于 Hexo 的现代化博客主题
+keywords: blog, hexo, theme, canary
+
+# 网站图标
+favicon: /img/favicon.png
+
+# 导航菜单
+menu:
+  # home: /
+  archives: /archives
+  categories: /categories
+  tags: /tags
+  about: /about
+
+# 分类和标签设置
+category_dir: categories
+tag_dir: tags
+
+# 个人资料设置
+profile:
+  enable: true
+  avatar: /img/avatar.png
+  name: Dezeem
+  bio: 旷野上的追风少年
+  social:
+    github: https://github.com/dezeem
+
+# 主题设置
+theme:
+  # 暗黑模式
+  dark_mode: auto  # auto, light, dark
+  
+  # 代码高亮
+  highlight:
+    enable: true
+    line_number: true
+    auto_detect: false
+    tab_replace: ''
+  
+  # 数学公式
+  math:
+    enable: true
+    engine: katex  # mathjax, katex
+  
+  # 文章目录
+  toc:
+    enable: true
+    number: false
+    max_depth: 4
+    min_depth: 1
+  
+  # 搜索功能
+  search:
+    enable: true
+    path: search.xml
+    field: post
+    content: true
+
+# 页脚设置
+footer:
+  copyright:
+    enable: true
+    text: © 2023 Canary Theme
+  powered:
+    enable: true
+  theme:
+    enable: true
+    url: https://github.com/yourusername/hexo-theme-canary
+
+# 文章设置
+post:
+  # 文章封面图
+  cover:
+    enable: false
+    # default: /images/default-cover.jpg
+  
+  # 阅读时间估计
+  reading_time:
+    enable: true
+    words_per_minute: 200
+  
+  # 文章版权信息
+  copyright:
+    enable: true
+    license: CC BY-NC-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+# 归档页设置
+archive:
+  yearly: true
+  monthly: true
+
+# 分类页设置
+category:
+  enable: true
+
+# 标签页设置
+tag:
+  enable: true
+  
+# 关于页设置
+about:
+  enable: true
+
+# 评论系统
+comments:
+  enable: true
+  type: disqus  # disqus, gitalk, valine
+  
+  # Disqus 设置
+  disqus:
+    shortname: your-disqus-shortname
+  
+  # Gitalk 设置
+  gitalk:
+    clientID: your-client-id
+    clientSecret: your-client-secret
+    repo: your-repo-name
+    owner: your-github-username
+    admin: ['your-github-username']
+  
+  # Valine 设置
+  valine:
+    appid: your-leancloud-app-id
+    appkey: your-leancloud-app-key
+    placeholder: 请输入评论...
+    avatar: mm
+    guest_info: nick,mail,link
+    pageSize: 10
+
+# 分析统计
+analytics:
+  enable: false
+  google_analytics: your-google-analytics-id
+  baidu_analytics: your-baidu-analytics-id
+
+# CDN 设置
+cdn:
+  enable: true
+  jquery: https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js
+  fontawesome: https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css
+
+# 语言设置
+languages:
+  - zh-CN
+  - en

@@ -1,0 +1,71 @@
+.error-container {
+  padding-top: 120px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.error-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px;
+  background-color: var(--color-card-bg);
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s;
+}
+
+.error-code {
+  font-size: 120px;
+  font-weight: bold;
+  color: var(--color-primary);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.error-title {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: var(--color-text);
+}
+
+.error-description {
+  font-size: 16px;
+  color: var(--color-text);
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+.error-actions {
+  .home-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    
+    i {
+      margin-right: 8px;
+    }
+    
+    &:hover {
+      background-color: var(--color-primary-dark);
+    }
+  }
+}
+
+// 响应式样式
+@media (max-width: 768px) {
+  .error-code {
+    font-size: 100px;
+  }
+  
+  .error-title {
+    font-size: 24px;
+  }
+  
+  .error-inner {
+    padding: 30px;
+  }
+}

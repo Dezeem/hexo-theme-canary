@@ -1,0 +1,22 @@
+<%- JSON.stringify(page.title) %>
+<div class="archive-container">
+  <div class="container">
+    <div class="archive-inner">
+      <h1 class="page-title"><%= __('title.tags') %></h1>
+      
+      <div class="tag-cloud">
+        <% if (site.tags.length) { %>
+          <% site.tags.sort('name').each(function(tag) { %>
+            <a href="<%- url_for(tag.path) %>" class="tag-cloud-item">
+              <span><%= tag.name %> (<%= tag.posts.length %>)</span>
+            </a>
+          <% }) %>
+        <% } else { %>
+          <div class="no-tags">
+            <%= __('tag.no_tags') || 'No tags yet.' %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>

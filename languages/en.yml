@@ -1,0 +1,60 @@
+# Navigation
+menu:
+  home: Home
+  archives: Archives
+  categories: Categories
+  tags: Tags
+  about: About
+  search: Search
+
+# Page titles
+title:
+  archive: Archive
+  category: Category
+  categories: Categories
+  tag: Tag
+  tags: Tags
+  about: About
+
+# Post related
+post:
+  toc: Table of Contents
+  prev: Previous Post
+  next: Next Post
+  copyright: Copyright Notice
+  reading_time: Reading Time
+  words: words
+  minutes: min
+
+# Buttons
+button:
+  prev: Previous
+  next: Next
+  read_more: Read More
+  copy_code: Copy Code
+  dark_mode: Dark Mode
+  light_mode: Light Mode
+
+# Footer
+footer:
+  powered_by: Powered by %s
+  theme: Theme
+  copyright: Copyright
+
+# Error pages
+error:
+  not_found_title: Page Not Found
+  not_found_description: Sorry, the page you are looking for does not exist or has been removed.
+  back_home: Back to Home
+
+# Category and Tag
+category:
+  no_posts: No posts in this category yet.
+  no_categories: No categories yet.
+tag:
+  no_posts: No posts with this tag yet.
+  no_tags: No tags yet.
+
+# Essays
+essay:
+  no_essays: No essays yet.

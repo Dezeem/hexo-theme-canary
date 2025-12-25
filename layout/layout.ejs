@@ -1,0 +1,29 @@
+<%- partial('_partial/head') %>
+<body>
+  <%- partial('_partial/header') %>
+  
+  <%- body %>
+  
+  <%- partial('_partial/footer') %>
+  
+  <!-- 移动导航切换按钮 -->
+  <div class="mobile-nav-toggle">
+    <i class="fas fa-bars"></i>
+  </div>
+  
+  <!-- 移动导航菜单 -->
+  <%- partial('_partial/mobile-nav') %>
+  
+  <script>
+    // 初始化 KaTeX
+    document.addEventListener("DOMContentLoaded", function() {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "$", right: "$", display: false}
+        ]
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<div class="archive-container">
+  <div class="container">
+    <div class="archive-inner">
+      <h1 class="page-title"><%= __('title.tag') %>: <%= page.tag %></h1>
+      
+      <div class="tag-posts">
+        <% if (page.posts && page.posts.length > 0) { %>
+          <% page.posts.each(function(post) { %>
+            <div class="tag-post">
+              <span class="tag-post-date"><%= date(post.date, "YYYY-MM-DD") %></span>
+              <a href="<%- url_for(post.path) %>" class="tag-post-title"><%= post.title %></a>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <div class="no-posts">
+            <%= __('tag.no_posts') || 'No posts with this tag yet.' %>
+          </div>
+        <% } %>
+      </div>
+      
+      <!-- 分页 -->
+      <% if (page.total > 1) { %>
+        <div class="pagination">
+          <% if (page.prev) { %>
+            <a href="<%- url_for(page.prev_link) %>" class="prev">&laquo; <%= __('button.prev') %></a>
+          <% } %>
+          <% if (page.next) { %>
+            <a href="<%- url_for(page.next_link) %>" class="next"><%= __('button.next') %> &raquo;</a>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

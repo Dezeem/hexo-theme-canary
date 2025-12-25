@@ -1,0 +1,76 @@
+<div class="archive-container">
+  <div class="container">
+    <div class="archive-inner">
+      <h1 class="page-title"><%= __('title.archive') %></h1>
+      
+      <% 
+      // 获取所有文章而不是分页的文章
+      let posts = site.posts.sort('date', -1);
+      let lastYear;
+      let years = [];
+      
+      // 先收集所有年份
+      posts.each(function(post) {
+        const year = date(post.date, 'YYYY');
+        if (!years.includes(year)) {
+          years.push(year);
+        }
+      });
+      %>
+      
+      <% posts.each(function(post) { %>
+        <% const year = date(post.date, 'YYYY'); %>
+        <% if (lastYear !== year) { %>
+          <% if (lastYear) { %>
+            </div>
+          <% } %>
+          <div class="archive-year" id="year-<%= year %>" data-year="<%= year %>">
+            <h2 class="year-title"><%= year %></h2>
+        <% } %>
+        
+        <article class="archive-item">
+          <time class="archive-date" datetime="<%= date_xml(post.date) %>">
+            <%= date(post.date, 'MM-DD') %>
+          </time>
+          <h3 class="archive-title">
+            <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+          </h3>
+        </article>
+        
+        <% lastYear = year; %>
+      <% }) %>
+      <% if (lastYear) { %>
+        </div>
+      <% } %>
+      
+      <!-- 添加返回顶部按钮 -->
+      <div class="back-to-top-archive">
+        <i class="fas fa-arrow-up"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 添加归档页面专用的JavaScript -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 返回顶部按钮
+    const backToTopBtn = document.querySelector('.back-to-top-archive');
+    
+    window.addEventListener('scroll', function() {
+      if (window.pageYOffset > 300) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+    
+    backToTopBtn.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+  });
+</script>

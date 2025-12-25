@@ -1,0 +1,95 @@
+<div class="home-container">
+  <!-- 个人介绍部分 - 只在首页显示 -->
+  <% if (!page.current || page.current === 1) { %>
+  <section class="profile-section">
+    <div class="profile-inner">
+      <div class="avatar">
+        <img src="<%- url_for(theme.profile.avatar) %>" alt="<%= theme.profile.name %>">
+      </div>
+      <div class="profile-details">
+        <h1 class="name"><%= theme.profile.name %></h1>
+        <p class="bio"><%= theme.profile.bio %></p>
+        <div class="profile-stats">
+          <div class="stat-item">
+            <a href="<%- url_for('/archives/') %>">
+              <span class="stat-count"><%= site.posts.length %></span>
+              <span class="stat-label">文章</span>
+            </a>
+          </div>
+          <div class="stat-item">
+            <a href="<%- url_for('/categories/') %>">
+              <span class="stat-count"><%= site.categories.length %></span>
+              <span class="stat-label">分类</span>
+            </a>
+          </div>
+          <div class="stat-item">
+            <a href="<%- url_for('/tags/') %>">
+              <span class="stat-count"><%= site.tags.length %></span>
+              <span class="stat-label">标签</span>
+            </a>
+          </div>
+        </div>
+        <div class="social-links">
+          <% for (let platform in theme.profile.social) { %>
+            <a href="<%= theme.profile.social[platform] %>" target="_blank" class="social-link">
+              <i class="fab fa-<%= platform %>"></i>
+            </a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- 文章列表部分 -->
+  <section class="posts-section">
+    <div class="container">
+      <div class="posts-inner">
+        <!-- 添加文章列表标题 -->
+        <h2 class="posts-section-title"><%= __('index.latest_posts') || '最新文章' %></h2>
+        
+        <% page.posts.each(function(post) { %>
+          <% if (!post.categories.some(tag => tag.name === '歌词')) { %>
+          <article class="post-item">
+            <div class="post-date">
+              <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+            </div>
+            <h2 class="post-title">
+              <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+            </h2>
+            
+            <!-- 文章预览 -->
+            <div class="post-excerpt">
+              <% if (post.excerpt) { %>
+                <%- strip_html(post.excerpt).substring(0, 100) %>...
+              <% } else { %>
+                <%- strip_html(post.content).substring(0, 100) %>...
+              <% } %>
+            </div>
+            
+            <div class="post-tags">
+              <% if (post.tags && post.tags.length) { %>
+                <% post.tags.forEach(function(tag) { %>
+                  <a href="<%- url_for(tag.path) %>" class="post-tag"><%= tag.name %></a>
+                <% }) %>
+              <% } %>
+            </div>
+          </article>
+          <% } %>
+        <% }) %>
+      </div>
+      
+      <!-- 分页部分保持不变 -->
+      <% if (page.total > 1) { %>
+        <div class="pagination">
+          <% if (page.prev) { %>
+            <a href="<%- url_for(page.prev_link) %>" class="prev">&laquo; <%= __('button.prev') %></a>
+          <% } %>
+          <% if (page.next) { %>
+            <a href="<%- url_for(page.next_link) %>" class="next"><%= __('button.next') %> &raquo;</a>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</div>
