@@ -63,12 +63,12 @@ theme:
 footer:
   copyright:
     enable: true
-    text: © 2023 Canary Theme
+    text: © 2025 Canary Theme
   powered:
     enable: true
   theme:
     enable: true
-    url: https://github.com/yourusername/hexo-theme-canary
+    url: https://github.com/Dezeem/hexo-theme-canary
 
 # 文章设置
 post:
@@ -104,38 +104,6 @@ tag:
 # 关于页设置
 about:
   enable: true
-
-# 评论系统
-comments:
-  enable: true
-  type: disqus  # disqus, gitalk, valine
-  
-  # Disqus 设置
-  disqus:
-    shortname: your-disqus-shortname
-  
-  # Gitalk 设置
-  gitalk:
-    clientID: your-client-id
-    clientSecret: your-client-secret
-    repo: your-repo-name
-    owner: your-github-username
-    admin: ['your-github-username']
-  
-  # Valine 设置
-  valine:
-    appid: your-leancloud-app-id
-    appkey: your-leancloud-app-key
-    placeholder: 请输入评论...
-    avatar: mm
-    guest_info: nick,mail,link
-    pageSize: 10
-
-# 分析统计
-analytics:
-  enable: false
-  google_analytics: your-google-analytics-id
-  baidu_analytics: your-baidu-analytics-id
 
 # CDN 设置
 cdn:
