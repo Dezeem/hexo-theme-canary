@@ -477,6 +477,12 @@ function enhancePostInteraction() {
 // 在 initCodeCopy 函数中添加以下内容
 function initCodeCopy() {
   document.querySelectorAll('.highlight').forEach(block => {
+    // 从 class 中提取语言名（如 "highlight c++" -> "c++"），填充到 data-language
+    const lang = Array.from(block.classList)
+      .find(c => c !== 'highlight' && c !== 'hljs')
+      || '';
+    if (lang) block.setAttribute('data-language', lang);
+
     // 创建复制按钮
     const btn = document.createElement('button');
     btn.className = 'copy-code-btn';
