@@ -25,6 +25,7 @@ post:
   reading_time: 阅读时间
   words: 字
   minutes: 分钟
+  back_to_top: 返回顶部
 
 # 按钮
 button:

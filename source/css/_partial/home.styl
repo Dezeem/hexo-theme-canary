@@ -1,5 +1,5 @@
 .home-container {
-  padding-top: 70px; // 为固定的头部留出空间
+  padding-top: 56px; // 为固定的头部留出空间
 }
 
 // 非首页的文章列表需要更多顶部间距
@@ -7,42 +7,32 @@
   padding-top: 50px; // 当个人介绍栏目不存在时，增加顶部间距
 }
 
-// 个人介绍部分 - 优化后的简约横向布局
+// 个人介绍部分 - 苹果风格 Hero 封面区（横向排列，紧凑有层次）
 .profile-section {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 20px;
-  background-color: #f8f9fa; // 添加一个非常浅的灰色背景以增加层次
+  padding: 24px 20px 22px;
+  background-color: var(--color-bg);
   transition: background-color 0.3s;
-}
-
-[data-theme="dark"] .profile-section {
-  background-color: #2c2c2c; // 为暗色模式适配背景色
 }
 
 .profile-inner {
   display: flex;
   align-items: center;
-  max-width: 850px;
+  max-width: 940px;
   width: 100%;
-  background-color: var(--color-background);
-  padding: 40px; // 增加内边距
-  border-radius: 12px; // 添加圆角
-  box-shadow: 0 8px 30px rgba(0,0,0,0.08); // 添加柔和的阴影
-  border: 1px solid var(--color-border);
-  transition: all 0.3s;
+  padding: 4px;
 }
 
 .avatar {
-  width: 140px;
-  height: 140px;
-  min-width: 140px;
+  width: 118px;
+  height: 118px;
+  min-width: 118px;
   border-radius: 50%;
   overflow: hidden;
-  margin-right: 50px;
-  border: 4px solid var(--color-primary);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-right: 32px;
+  box-shadow: 0 0 0 4px var(--color-bg), 0 0 0 6px var(--color-border);
 
   img {
     width: 100%;
@@ -50,7 +40,7 @@
     object-fit: cover;
     transition: transform 0.3s;
     &:hover {
-      transform: scale(1.05); // 添加微妙的悬停放大效果
+      transform: scale(1.05);
     }
   }
 }
@@ -58,34 +48,72 @@
 .profile-details {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+// 欢迎小标签 + 名字 一行
+.profile-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+// 欢迎小标签
+.profile-greeting {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
 }
 
 .name {
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 700;
-  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  line-height: 1.15;
+}
+
+// 副标题（tagline）
+.profile-tagline {
+  font-size: 15px;
+  font-weight: 500;
   color: var(--color-text);
+  margin: 0 0 4px;
+  line-height: 1.5;
 }
 
 .bio {
-  font-size: 17px;
+  font-size: 14px;
   color: var(--color-text-light);
-  margin: 0 0 25px;
-  line-height: 1.7;
+  margin: 0 0 16px;
+  line-height: 1.6;
+  max-width: 620px;
 }
 
 .profile-stats {
   display: flex;
-  margin: 0 0 25px;
+  gap: 10px;
+  margin: 0 0 18px;
 
   .stat-item {
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 100px;
+    padding: 7px 18px;
+    text-align: center;
+    transition: all 0.2s;
+
     a {
       display: flex;
       align-items: baseline;
-      margin-right: 30px;
+      gap: 6px;
       color: var(--color-text);
       text-decoration: none;
-      transition: color 0.3s;
 
       &:hover {
         color: var(--color-primary);
@@ -93,14 +121,18 @@
     }
 
     .stat-count {
-      font-size: 22px;
-      font-weight: 600;
-      margin-right: 8px;
+      font-size: 17px;
+      font-weight: 700;
     }
 
     .stat-label {
-      font-size: 15px;
+      font-size: 13px;
       color: var(--color-text-light);
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
     }
   }
 }
@@ -108,16 +140,27 @@
 .social-links {
   display: flex;
   align-items: center;
+  gap: 10px;
 
   .social-link {
-    margin-right: 18px;
-    font-size: 24px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    font-size: 16px;
     color: var(--color-text-light);
-    transition: color 0.3s, transform 0.3s;
+    transition: all 0.25s;
 
     &:hover {
-      color: var(--color-primary);
+      color: #fff;
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
       transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
     }
   }
 }
@@ -125,197 +168,142 @@
 // 响应式设计
 @media (max-width: 768px) {
   .profile-section {
-    padding: 40px 20px;
+    padding: 28px 16px 28px;
   }
   .profile-inner {
     flex-direction: column;
+    align-items: center;
     text-align: center;
-    padding: 30px;
   }
 
   .avatar {
     margin-right: 0;
-    margin-bottom: 25px;
-    width: 120px;
-    height: 120px;
+    margin-bottom: 18px;
+    width: 104px;
+    height: 104px;
   }
 
   .profile-details {
     align-items: center;
+    text-align: center;
+  }
+
+  .profile-title-row {
+    justify-content: center;
+  }
+
+  .name {
+    font-size: 34px;
   }
 
   .profile-stats {
+    gap: 8px;
+    flex-wrap: wrap;
     justify-content: center;
-    .stat-item a {
-      margin: 0 15px;
-    }
-  }
-
-  .social-links {
-    justify-content: center;
-    .social-link {
-      margin: 0 12px;
+    .stat-item {
+      min-width: 76px;
+      padding: 7px 14px;
     }
   }
 }
 
 // 文章列表部分
 .posts-section {
-  padding: 20px 0;
-  background-color: var(--color-bg-alt); // 添加背景色
+  padding: 10px 0 80px;
+  background-color: var(--color-bg);
   position: relative;
-  
-  // 添加装饰元素
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
-    opacity: 0.7;
-  }
 }
 
 .posts-inner {
-  max-width: 800px;
+  max-width: 820px;
   margin: 0 auto;
-  padding: 0 10px; // 在小屏幕上添加内边距
+  padding: 0 10px;
 }
 
 // 文章列表标题
 .posts-section-title {
   text-align: center;
   margin-bottom: 40px;
-  font-size: 28px;
+  font-size: 34px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-heading);
-  position: relative;
-  
-  &::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 3px;
-    background-color: var(--color-primary);
-    margin: 15px auto 0;
-    border-radius: 3px;
-  }
 }
 
 .post-item {
-  margin-bottom: 20px;
-  padding: 20px 15px;
+  margin-bottom: 16px;
+  padding: 28px 28px;
   background-color: var(--color-card-bg);
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
-  border-left: 3px solid var(--color-primary-light);
-  // 优化触摸体验
   touch-action: manipulation;
   
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    border-left-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
   }
   
-  // 移动端触摸反馈
   &:active {
-    transform: translateY(-1px);
+    transform: translateY(0);
   }
 }
 
 .post-date {
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--color-text-light);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
-  
-  &::before {
-    content: '\f073'; // 日历图标
-    font-family: 'Font Awesome 5 Free';
-    margin-right: 6px;
-    font-weight: 900;
-    font-size: 12px;
-    color: var(--color-primary);
-  }
 }
 
 .post-title {
-  font-size: 20px;
-  margin-bottom: 12px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
   line-height: 1.4;
   
   a {
     color: var(--color-heading);
     transition: color 0.2s;
-    position: relative;
-    display: inline;
-    background-image: linear-gradient(transparent calc(100% - 2px), var(--color-primary-light) 2px);
-    background-size: 0% 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.3s;
     
     &:hover {
       color: var(--color-primary);
-      background-size: 100% 100%;
     }
   }
 }
 
 // 文章预览样式
 .post-excerpt {
-  margin: 12px 0;
-  color: var(--color-text);
-  opacity: 0.85;
-  font-size: 15px;        // 增大预览文字字体
-  line-height: 1.7;       // 优化行高以提高可读性
-  position: relative;
-  padding-left: 12px;
-  border-left: 2px solid var(--color-border);
+  margin: 10px 0;
+  color: var(--color-text-light);
+  font-size: 15px;
+  line-height: 1.7;
   word-wrap: break-word;
   overflow-wrap: break-word;
-  
-  // 添加渐变效果
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 30%;
-    height: 1.6em;
-    background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--color-card-bg) 80%);
-    pointer-events: none;
-  }
 }
 
 .post-tags {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 15px;
+  margin-top: 14px;
+  gap: 8px;
   
   .post-tag {
-    margin-right: 10px;
-    margin-bottom: 5px;
     font-size: 13px;
-    color: var(--color-primary);
-    opacity: 0.8;
-    transition: all 0.3s;
+    color: var(--color-text-light);
+    background-color: var(--color-tag-bg);
+    padding: 4px 12px;
+    border-radius: 100px;
+    transition: all 0.2s;
     display: inline-flex;
     align-items: center;
     
-    &::before {
-      content: '#';
-      margin-right: 2px;
-      font-weight: bold;
-    }
-    
     &:hover {
-      opacity: 1;
-      transform: translateY(-2px);
+      color: var(--color-primary);
+      background-color: var(--color-tag-hover-bg);
     }
   }
 }
@@ -328,27 +316,21 @@
   margin-top: 40px;
   
   a {
-    padding: 8px 16px;
+    padding: 8px 20px;
     background-color: var(--color-card-bg);
-    border-radius: 25px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s;
-    border: 1px solid var(--color-border);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-card);
+    transition: all 0.2s;
     font-weight: 500;
     font-size: 14px;
+    color: var(--color-primary);
     
     &:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       background-color: var(--color-primary);
-      color: white;
-      border-color: var(--color-primary);
+      color: #fff;
     }
   }
-}
-
-// 暗色模式适配
-[data-theme="dark"] .post-excerpt::after {
-  background: linear-gradient(to right, rgba(30, 30, 30, 0), var(--color-card-bg) 80%);
 }
 
 // 电影风格的个人介绍部分

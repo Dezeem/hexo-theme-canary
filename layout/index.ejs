@@ -7,7 +7,11 @@
         <img src="<%- url_for(theme.profile.avatar) %>" alt="<%= theme.profile.name %>">
       </div>
       <div class="profile-details">
-        <h1 class="name"><%= theme.profile.name %></h1>
+        <div class="profile-title-row">
+          <span class="profile-greeting"><%= theme.profile.greeting %></span>
+          <h1 class="name"><%= theme.profile.name %></h1>
+        </div>
+        <p class="profile-tagline"><%= theme.profile.tagline %></p>
         <p class="bio"><%= theme.profile.bio %></p>
         <div class="profile-stats">
           <div class="stat-item">
@@ -31,10 +35,14 @@
         </div>
         <div class="social-links">
           <% for (let platform in theme.profile.social) { %>
-            <a href="<%= theme.profile.social[platform] %>" target="_blank" class="social-link">
+            <a href="<%= theme.profile.social[platform] %>" target="_blank" class="social-link" title="<%= platform %>">
               <i class="fab fa-<%= platform %>"></i>
             </a>
           <% } %>
+          <!-- RSS链接 -->
+          <a href="<%- url_for('/atom.xml') %>" target="_blank" class="social-link" title="RSS订阅">
+            <i class="fas fa-rss"></i>
+          </a>
         </div>
       </div>
     </div>

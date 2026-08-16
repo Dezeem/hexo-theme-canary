@@ -72,95 +72,172 @@ function initLanguage() {
   });
 }
 
+// 目录滚动高亮：使用 IntersectionObserver 精准跟踪当前章节
+// 参考 ebpf.io 的 scroll-spy 方案，实现当前章节高亮、父级自动展开、阅读进度条
 function initTOC() {
   const toc = document.querySelector('.post-toc');
-
   if (!toc) return;
 
-  // 初始化目录高亮
-  setTimeout(() => {
-    initTOCHighlight();
-  }, 100);
-}
+  const tocWrapper = document.getElementById('post-toc-wrapper');
+  const tocLinks = Array.from(toc.querySelectorAll('.toc-content a'));
+  const tocLis = Array.from(toc.querySelectorAll('.toc-content li'));
+  const progress = document.getElementById('toc-progress');
 
-// 修正后的选择器配置
-function initTOCHighlight() {
-  // 支持中文标题的CSS选择器处理
+  // 支持中文标题的哈希解码（Hexo 默认 slug 规则）
   const decodeHash = hash => {
     try {
       return decodeURIComponent(hash).toLowerCase()
-        .replace(/\s+/g, '-')       // Hexo默认slug处理
-        .replace(/[^\-a-z0-9\u4e00-\u9fa5]/g, '') // 过滤特殊字符
+        .replace(/\s+/g, '-')
+        .replace(/[^\-a-z0-9\u4e00-\u9fa5]/g, '');
     } catch {
-      return hash
+      return hash;
     }
-  }
+  };
 
-  // 选择所有正文标题
-  const headings = document.querySelectorAll('.post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5');
-  // 选择目录中的所有锚点
-  const tocLinks = document.querySelectorAll('.post-toc .toc-content a');
-  // 选择目录中的所有li
-  const tocLis = document.querySelectorAll('.post-toc .toc-content li');
+  // 从目录链接反查正文标题元素
+  const headings = Array.from(toc.querySelectorAll('.toc-link'))
+    .map(link => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return null;
+      const el = document.getElementById(decodeURIComponent(href.substring(1)));
+      return el ? { el, link, hash: decodeHash(href.substring(1)) } : null;
+    })
+    .filter(Boolean);
 
-  if (headings.length === 0 || tocLinks.length === 0) return;
+  if (headings.length === 0) return;
 
-  // 初始化时设置所有子目录为折叠状态（使用CSS类控制）
-  function initTOCState() {
-    tocLis.forEach(li => {
-      li.classList.remove('active');
-      li.classList.remove('toc-open');
-    });
-  }
-
-  function updateTOC() {
-    let currentId = '';
-    let minDiff = Infinity;
-    const scrollY = window.scrollY + 120;
-
-    // 找到当前滚动到的标题
-    headings.forEach(heading => {
-      const headingTop = heading.getBoundingClientRect().top + window.scrollY;
-      if (headingTop - scrollY <= 0 && scrollY - headingTop < minDiff) {
-        minDiff = scrollY - headingTop;
-        currentId = heading.id;
-      }
-    });
-
-    // 重置所有目录项状态
+  // 高亮当前章节（叶子 li 标记 active），并展开其父级链路（父级仅 toc-open）
+  function activate(entry) {
+    // 重置所有状态
     tocLis.forEach(li => {
       li.classList.remove('active');
       li.classList.remove('toc-open');
     });
 
-    // 展开当前链路的所有层级
-    if (currentId) {
-      const normalizedId = decodeHash(currentId);
-      const activeLink = Array.from(tocLinks).find(link => {
-        const linkHash = decodeHash(link.getAttribute('href').substring(1));
-        return linkHash === normalizedId;
+    if (!entry) return;
+
+    // 父级链路：仅展开
+    let li = entry.link.parentElement;
+    while (li && li.tagName === 'LI') {
+      li.classList.add('toc-open');
+      li = li.parentElement && li.parentElement.closest('li');
+    }
+
+    // 当前章节：强高亮
+    entry.link.parentElement.classList.add('active');
+  }
+
+  // 用 IntersectionObserver 感知当前视口内的章节，选最靠上的一个作为激活项
+  let currentId = '';
+
+  // 统一的高亮更新入口：给定一个目标 hash（或元素），更新目录高亮
+  function setActive(hash) {
+    if (!hash || hash === currentId) return;
+    currentId = hash;
+    const entry = headings.find(h => h.hash === hash);
+    if (entry) activate(entry);
+  }
+
+  // 读取正文标题相对文档顶部的偏移（用于滚动定位）
+  function headingTop(el) {
+    return el.getBoundingClientRect().top + window.scrollY;
+  }
+
+  // 基于滚动位置，找到“最后一个位于视口上方的标题”（最稳健的跟随逻辑）
+  function getScrollActive() {
+    const scrollY = window.scrollY + 90;
+    let current = null;
+    headings.forEach(h => {
+      if (headingTop(h.el) <= scrollY) current = h;
+    });
+    return current ? current.hash : null;
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      // 收集当前与根部交叉的标题，选最靠上的作为激活项
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+      const active = visible.length > 0
+        ? decodeHash(visible[0].target.id)
+        : getScrollActive();
+
+      if (active) setActive(active);
+    }, {
+      root: null,
+      rootMargin: '-90px 0px -60% 0px',
+      threshold: 0
+    });
+
+    headings.forEach(h => observer.observe(h.el));
+
+    // 兜底：scroll 时也做一次滚动跟随，确保高亮灵敏更新
+    window.addEventListener('scroll', () => {
+      const active = getScrollActive();
+      if (active) setActive(active);
+    }, { passive: true });
+  } else {
+    // 降级方案：scroll 事件
+    const updateActive = () => {
+      const active = getScrollActive();
+      if (active) setActive(active);
+    };
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+  }
+
+  // 初次渲染时执行一次，激活顶部章节
+  const initial = getScrollActive();
+  if (initial) setActive(initial);
+
+  // 阅读进度条（随目录顶部到视口的偏移变化）
+  function updateProgress() {
+    if (!progress || !tocWrapper) return;
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) return;
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    progress.style.width = (ratio * 100) + '%';
+  }
+
+  updateProgress();
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+
+  // 平滑滚动 + 点击后启用 active（交由浏览器 hash 定位）
+  tocLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const target = document.getElementById(decodeURIComponent(href.substring(1)));
+      if (!target) return;
+
+      // 立即高亮，并允许 URL hash 更新
+      setActive(decodeHash(href.substring(1)));
+
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.pageYOffset - 90,
+        behavior: 'smooth'
       });
+    });
+  });
 
-      if (activeLink) {
-        let li = activeLink.parentElement;
-        while (li && li.matches('li')) {
-          li.classList.add('toc-open');
-          li.classList.add('active');
-          li = li.parentElement.closest('li');
-        }
-      }
-    }
+  // 返回顶部：滚动后显示
+  const returnTop = tocWrapper && tocWrapper.querySelector('.toc-return-top');
+  if (returnTop) {
+    const toggleReturnTop = () => {
+      returnTop.classList.toggle('visible', window.scrollY > 800);
+    };
+    toggleReturnTop();
+    window.addEventListener('scroll', toggleReturnTop, { passive: true });
+
+    returnTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
-
-  // 初始化目录状态
-  initTOCState();
-  
-  // 延迟执行第一次更新，确保页面完全加载
-  setTimeout(() => {
-    window.addEventListener('scroll', updateTOC, { passive: true });
-    updateTOC();
-    window.addEventListener('resize', updateTOC);
-  }, 50);
 }
 
 function initTOCShowHide() {
@@ -180,70 +257,6 @@ function initTOCShowHide() {
   });
 }
 
-function initTOCScroll() {
-  const $window = $(window);
-  const $article = $('.post-main');
-  const $tocLinks = $('.toc-content a');
-  const $headers = $('.post-body h1, .post-body h2, .post-body h3, .post-body h4');
-
-  // 平滑滚动
-  $tocLinks.on('click', function (e) {
-    e.preventDefault();
-    // 获取 href 并解码
-    const href = this.getAttribute('href');
-    if (!href || !href.startsWith('#')) return;
-    const decodedId = decodeURIComponent(href.slice(1));
-    // 用原生方法查找目标元素
-    const target = document.getElementById(decodedId);
-    if (target) {
-      // 平滑滚动到目标
-      window.scrollTo({
-        top: target.getBoundingClientRect().top + window.pageYOffset - 100,
-        behavior: 'smooth'
-      });
-    }
-  });
-
-  // 滚动监听
-  let scrollTimer;
-  $window.on('scroll', function () {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(updateTOCState, 50);
-  });
-
-  function updateTOCState() {
-    const scrollTop = $window.scrollTop();
-    const windowHeight = $window.height();
-
-    // 高亮逻辑
-    let currentActive;
-    $headers.each(function () {
-      const $header = $(this);
-      const headerTop = $header.offset().top;
-
-      if (headerTop - scrollTop < windowHeight * 0.3) {
-        currentActive = $header;
-      }
-    });
-
-    $tocLinks.removeClass('active');
-    if (currentActive) {
-      const activeId = '#' + currentActive.attr('id');
-      $(`.toc-content a[href="${activeId}"]`)
-        .addClass('active')
-        .parents('li').addClass('active')
-        .siblings().removeClass('active');
-    }
-
-    // 显示/隐藏返回顶部
-    if (scrollTop > 800) {
-      $('#back-to-top').fadeIn();
-    } else {
-      $('#back-to-top').fadeOut();
-    }
-  }
-}
-
 // 返回顶部按钮
 function initBackToTop() {
   $('#back-to-top').on('click', function () {
@@ -251,12 +264,10 @@ function initBackToTop() {
   });
 }
 
-// 在文件顶部添加 jQuery 检查
+// jQuery 依赖功能初始化
 function initJQueryDependentFeatures() {
-  // 所有依赖 jQuery 的功能
   $(document).ready(function () {
     try {
-      initTOCScroll();
       initBackToTop();
     } catch (e) {
       console.error('Error initializing jQuery features:', e);
@@ -461,72 +472,6 @@ function enhancePostInteraction() {
       });
     }
   });
-}
-
-// 添加性能优化逻辑
-let rafId = null
-const headingsCache = []
-const $headerHeight = 70; // 默认 header 高度，可根据实际情况调整
-
-function cacheHeadings() {
-  headingsCache.length = 0
-  document.querySelectorAll('.post-body h1, h2, h3').forEach(el => {
-    const rect = el.getBoundingClientRect()
-    headingsCache.push({
-      el,
-      top: rect.top + window.pageYOffset - $headerHeight
-    })
-  })
-}
-
-// 更新激活状态的函数
-function updateActiveState(activeHeading) {
-  // 移除所有标题的激活状态
-  document.querySelectorAll('.post-toc .toc-content a').forEach(link => {
-    link.classList.remove('active')
-  })
-  
-  if (activeHeading) {
-    // 激活对应的目录链接
-    const activeId = '#' + activeHeading.id
-    const activeLink = document.querySelector(`.post-toc .toc-content a[href="${activeId}"]`)
-    if (activeLink) {
-      activeLink.classList.add('active')
-    }
-  }
-}
-
-// 优化后的滚动处理
-function handleScroll() {
-  if (rafId) return
-  rafId = requestAnimationFrame(() => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop
-    const threshold = window.innerHeight * 0.2
-
-    let activeHeading = null
-    headingsCache.some(({ el, top }) => {
-      if (scrollTop >= top - threshold) {
-        activeHeading = el
-        return true
-      }
-      return false
-    })
-
-    updateActiveState(activeHeading)
-    rafId = null
-  })
-}
-
-// 边界条件处理
-function shouldEnableScroll() {
-  return document.body.scrollHeight > window.innerHeight * 2
-}
-
-// 初始化性能优化
-function initPerformanceOptimizations() {
-  cacheHeadings()
-  window.addEventListener('scroll', handleScroll, { passive: true })
-  window.addEventListener('resize', cacheHeadings)
 }
 
 // 在 initCodeCopy 函数中添加以下内容

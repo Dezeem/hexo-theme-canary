@@ -1,4 +1,4 @@
-<div class="post-container <%= page.categories && page.categories.some(cat => cat.name === '歌词') ? 'lyrics-post-container' : '' %>">
+<div class="post-container content-<%= theme.post.content_width || 'wide' %> <%= page.categories && page.categories.some(cat => cat.name === '歌词') ? 'lyrics-post-container' : '' %>">
   <div class="container">
     <div class="post-inner <%= page.categories && page.categories.some(cat => cat.name === '歌词') ? 'lyrics-post-inner' : '' %>">
       <!-- 文章主体 -->
@@ -51,21 +51,9 @@
       </div>
       
       <!-- 文章目录 - 对歌词分类不显示 -->
-      <% if (theme.theme.toc && page.toc !== false && !(page.categories && page.categories.some(cat => cat.name === '歌词'))) { %>
-        <!-- 确保目录生成参数正确 -->
-        <div class="post-toc-wrapper">
-          <div class="post-toc">
-            <div class="toc-content">
-              <%- toc(page.content, {
-                list_number: true,
-                max_depth: 5,
-                min_depth: 1,
-                class: 'toc',          // 添加class参数
-                anchor_class: 'toc-link' // 添加锚点类名
-              }) %>
-            </div>
-          </div>
-        </div>
+      <% var tocSetting = theme.theme && theme.theme.toc; %>
+      <% if (tocSetting && tocSetting.enable && page.toc !== false && !(page.categories && page.categories.some(cat => cat.name === '歌词'))) { %>
+        <%- partial('_partial/post-toc', { tocConfig: tocSetting }) %>
       <% } %>
     </div>
     
@@ -73,6 +61,14 @@
     <div class="back-to-top-post">
       <i class="fas fa-arrow-up"></i>
     </div>
+
+    <!-- 正文宽度切换按钮（非歌词分类文章） -->
+    <% if (!(page.categories && page.categories.some(cat => cat.name === '歌词'))) { %>
+    <div class="content-width-toggle" id="content-width-toggle" title="切换正文宽度">
+      <span class="cw-label" id="cw-label">宽</span>
+    </div>
+    <div class="cw-toast" id="cw-toast"></div>
+    <% } %>
     
     <!-- 添加文章页面专用的返回顶部JavaScript -->
     <script>
@@ -94,6 +90,56 @@
           behavior: 'smooth'
         });
       });
+
+      // 正文宽度切换（宽 / 窄 两档）
+      const toggleBtn = document.getElementById('content-width-toggle');
+      const cwLabel = document.getElementById('cw-label');
+      const cwToast = document.getElementById('cw-toast');
+      const postContainer = document.querySelector('.post-container');
+
+      if (toggleBtn && cwLabel && postContainer) {
+        // 两档：宽 = 75% 屏宽，窄 = 63%
+        const levels = [
+          { cls: 'content-wide',   label: '宽' },
+          { cls: 'content-narrow', label: '窄' }
+        ];
+
+        // 从 localStorage 恢复上次选择
+        const saved = localStorage.getItem('post-content-width');
+        let currentIndex = levels.findIndex(l => l.cls === saved);
+
+        // 应用初始宽度（优先用户保存的，否则用主题默认）
+        if (currentIndex > -1) {
+          postContainer.classList.remove('content-narrow', 'content-wide');
+          postContainer.classList.add(levels[currentIndex].cls);
+          cwLabel.textContent = levels[currentIndex].label;
+        } else {
+          const active = levels.findIndex(l => postContainer.classList.contains(l.cls));
+          currentIndex = active > -1 ? active : 0;
+        }
+
+        // 提示浮层
+        let toastTimer = null;
+        function showToast(text) {
+          if (!cwToast) return;
+          cwToast.textContent = text;
+          cwToast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function() {
+            cwToast.classList.remove('show');
+          }, 1800);
+        }
+
+        // 点击在两档间切换，并显示提示
+        toggleBtn.addEventListener('click', function() {
+          currentIndex = (currentIndex + 1) % levels.length;
+          postContainer.classList.remove('content-narrow', 'content-wide');
+          postContainer.classList.add(levels[currentIndex].cls);
+          cwLabel.textContent = levels[currentIndex].label;
+          localStorage.setItem('post-content-width', levels[currentIndex].cls);
+          showToast('已切换为' + (currentIndex === 0 ? '宽屏' : '窄屏') + '模式');
+        });
+      }
     });
     </script>
   </div>

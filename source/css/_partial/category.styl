@@ -1,37 +1,31 @@
-// 现代简约分类页面样式
+// 苹果风格分类/标签文章列表
 .category-posts, .tag-posts {
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .category-post, .tag-post {
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
-  padding: 20px 24px;
+  margin-bottom: 12px;
+  padding: 18px 24px;
   background-color: var(--color-card-bg);
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s, transform 0.3s;
+  touch-action: manipulation;
+
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    border-color: var(--color-primary-light);
-  }
-  
-  &:active {
-    transform: translateY(0);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 
 .category-post-date, .tag-post-date {
   min-width: 100px;
   color: var(--color-text-light);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  opacity: 0.8;
-  
-  // 添加简约的日期分隔符
+
   &::after {
     content: '·';
     margin: 0 12px;
@@ -46,61 +40,35 @@
   font-weight: 500;
   line-height: 1.4;
   transition: color 0.2s ease;
-  
+
   &:hover {
     color: var(--color-primary);
-    text-decoration: none;
   }
 }
 
-// 现代简约分页样式
-.pagination {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 48px;
-  
-  a {
-    padding: 12px 20px;
-    background-color: transparent;
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    
-    &:hover {
-      background-color: var(--color-primary);
-      color: white;
-      border-color: var(--color-primary);
-      transform: translateY(-1px);
-    }
-    
-    &:active {
-      transform: translateY(0);
-    }
-  }
+.no-posts {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--color-text-light);
 }
 
-// 现代简约分类列表样式
+// 苹果风格分类列表
 .category-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
-  margin-top: 40px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
 }
 
 .category-item {
   background-color: var(--color-card-bg);
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
-  
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s, transform 0.3s;
+
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
-    border-color: var(--color-primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 
@@ -111,20 +79,18 @@
   padding: 20px 24px;
   color: var(--color-text);
   font-size: 16px;
-  font-weight: 500;
-  
-  // 添加简约图标
+  font-weight: 600;
+
   &::after {
     content: '→';
     color: var(--color-text-light);
-    font-weight: 600;
+    font-weight: 500;
     transition: transform 0.2s ease;
   }
-  
+
   &:hover {
     color: var(--color-primary);
-    text-decoration: none;
-    
+
     &::after {
       transform: translateX(4px);
       color: var(--color-primary);
@@ -132,171 +98,28 @@
   }
 }
 
-// 极简分类页和标签页样式
-.category-posts, .tag-posts {
-  margin-top: 32px;
-}
-
-// 极简分类和标签项容器
-.category-post, .tag-post {
-  display: flex;
-  align-items: center;
-  margin-bottom: 16px;
-  padding: 20px 24px;
-  background-color: var(--color-card-bg);
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
-  transition: all 0.3s ease;
-  
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    border-color: var(--color-primary-light);
-  }
-}
-
-// 极简日期样式
-.category-post-date, .tag-post-date {
-  min-width: 100px;
-  color: var(--color-text-light);
-  font-size: 14px;
-  font-weight: 500;
-  opacity: 0.8;
-  
-  // 简约分隔符
-  &::after {
-    content: '·';
-    margin: 0 12px;
-    color: var(--color-border);
-  }
-}
-
-// 极简标题样式
-.category-post-title, .tag-post-title {
-  flex: 1;
-  color: var(--color-text);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.4;
-  transition: color 0.2s ease;
-  
-  &:hover {
-    color: var(--color-primary);
-    text-decoration: none;
-  }
-}
-
-// 分页样式优化
+// 苹果风格分页
 .pagination {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 10px;
   margin-top: 40px;
-  
+
   a {
-    padding: 10px 20px;
+    padding: 8px 20px;
     background-color: var(--color-card-bg);
-    color: var(--color-text);
-    border-radius: 30px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-    
-    // 添加科技感悬停效果
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(45deg, var(--color-primary), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    
+    color: var(--color-primary);
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-card);
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s;
+
     &:hover {
-      color: white;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-      
-      &::before {
-        opacity: 1;
-      }
+      color: #fff;
+      background-color: var(--color-primary);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-1px);
     }
-  }
-}
-
-// 优化分类列表样式
-.category-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 25px;
-  margin-top: 40px;
-}
-
-.category-item {
-  background-color: var(--color-card-bg);
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-  
-  // 添加科技感装饰
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, var(--color-primary), transparent);
-  }
-  
-  // 添加背景装饰
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -30px;
-    right: -30px;
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--color-primary-light) 0%, transparent 70%);
-    opacity: 0.1;
-    z-index: 0;
-  }
-  
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  }
-}
-
-.category-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 25px;
-  color: var(--color-text);
-  font-size: 1.1em;
-  font-weight: 600;
-  z-index: 1;
-  position: relative;
-  
-  // 添加图标
-  &::before {
-    content: '\f07b';
-    font-family: 'Font Awesome 5 Free';
-    font-weight: 900;
-    margin-right: 10px;
-    color: var(--color-primary);
-    opacity: 0.8;
-  }
-  
-  &:hover {
-    color: var(--color-primary);
   }
 }

@@ -1,116 +1,67 @@
 .post-container {
-  padding-top: 120px;
+  padding-top: 76px;
   padding-bottom: 80px;
   position: relative;
-  
-  // 添加科技感背景元素
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-      radial-gradient(circle at 25% 25%, var(--color-primary-light) 1px, transparent 1px),
-      radial-gradient(circle at 75% 75%, var(--color-primary-light) 1px, transparent 1px);
-    background-size: 50px 50px;
-    opacity: 0.1;
-    pointer-events: none;
-    z-index: -1;
-  }
+}
+
+// 文章页容器放宽，使正文宽度档位能相对屏幕计算（宽 = 3/4 屏宽）
+.post-container > .container {
+  max-width: 100%;
+  padding: 0 24px;
 }
 
 .post-inner {
   display: flex;
-  max-width: 1200px;
+  gap: 40px;
+  width: 100%;
   margin: 0 auto;
   justify-content: center;
+  align-items: flex-start;
   position: relative;
+}
+
+// 正文内容宽度选项（配合 _config.yml 的 post.content_width）
+// 宽 = 屏幕约 3/4，窄 = 约 63%
+.post-container.content-wide .post-inner {
+  width: 75%;
+  max-width: 1500px;
+}
+
+.post-container.content-narrow .post-inner {
+  width: 63%;
+  max-width: 1200px;
 }
 
 // 优化文章主体容器
 .post-main {
-  flex: 0 0 90%;
-  max-width: 90%;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   position: relative;
-  // 移除悬停效果
-  // transition: transform 0.3s ease;
-  
-  // 移除悬停效果
-  &:hover {
-    // transform: translateY(-5px);
-  }
-  
-  // 保留科技感装饰线
-  &::before {
-    content: '';
-    position: absolute;
-    top: -10px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
-    opacity: 0.7;
-  }
 }
 
 // 优化文章内容容器
 .post-content {
-  margin-top: 30px;
+  margin-top: 20px;
   background-color: var(--color-card-bg);
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  padding: 40px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 40px 44px;
   overflow: hidden;
   width: 100%;
   position: relative;
-  // 移除悬停效果
-  // transition: box-shadow 0.3s ease;
-  // 优化触摸体验
   touch-action: manipulation;
-  
-  // 移除悬停效果
-  &:hover {
-    // box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-  }
-  
-  // 保留科技感边框
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    padding: 2px;
-    background: linear-gradient(45deg, var(--color-primary), transparent, var(--color-primary));
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0.6;
-  }
 }
 
 // 优化文章标题样式
 .post-title {
-  font-size: 1.7em;
-  margin-bottom: 0.5em;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6em;
   color: var(--color-heading);
-  position: relative;
-  display: inline-block;
-  
-  // 添加科技感下划线
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-primary), transparent);
-    transform-origin: left;
-    animation: titleLineExpand 1s ease-out forwards;
-  }
+  line-height: 1.2;
 }
 
 // 优化文章元数据样式
@@ -212,18 +163,16 @@
     
     .post-tag {
       display: inline-block;
-      padding: 4px 10px;
-      background-color: var(--color-card-bg);
-      border: 1px solid var(--color-primary);
-      border-radius: 20px;
+      padding: 5px 14px;
+      background-color: var(--color-tag-bg);
+      border-radius: var(--radius-btn);
       font-size: 0.85em;
-      color: var(--color-primary);
+      color: var(--color-text-light);
       transition: all 0.2s ease;
       
       &:hover {
-        background-color: var(--color-primary);
-        color: white;
-        transform: translateY(-2px);
+        color: var(--color-primary);
+        background-color: var(--color-tag-hover-bg);
       }
     }
 }
@@ -238,136 +187,88 @@
   overflow-x: hidden;
   font-size: 16px;  // 设置基础字体大小
   
-  // 优化标题样式
+  // 优化标题样式（苹果风格：无左侧装饰条，粗体分级）
   h1, h2, h3, h4, h5, h6 {
-    margin: 1.8em 0 1em;
+    margin: 1.6em 0 0.8em;
     color: var(--color-heading);
-    font-weight: 600;
-    line-height: 1.4;
-    position: relative;
-    padding-left: 1em;
-    
-    // 保留科技感装饰
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 5px;
-      height: 70%;
-      background-color: var(--color-primary);
-      border-radius: 2px;
-    }
-    
-    // 移除悬停效果
-    &:hover::before {
-      // animation: headingBarPulse 1.5s infinite;
-    }
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
-  
+
+  h1 { font-size: 1.9em; }
+  h2 { font-size: 1.6em; }
+  h3 { font-size: 1.35em; }
+  h4 { font-size: 1.15em; }
+
   // 优化段落样式以提高可读性
   p {
-    margin: 1.3em 0;        // 增加段落间距
-    line-height: 1.8;       // 优化行高
-    // transition: transform 0.2s;
-    
-    &:hover {
-      // transform: translateX(3px);
-    }
+    margin: 1.2em 0;
+    line-height: 1.8;
+    color: var(--color-text);
   }
   
-  // 保留图片悬停效果
   img {
     max-width: 100%;
     height: auto;
     display: block;
     margin: 2em auto;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
     
     &:hover {
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
   }
   
   blockquote {
-    margin: 1.9em 0;         // 增加引用块间距
-    padding: 1.3em 1.5em;     // 优化内边距
-    border-left: 4px solid var(--color-primary);
+    margin: 1.8em 0;
+    padding: 1.2em 1.5em;
+    border-left: 3px solid var(--color-primary);
     background-color: var(--color-blockquote-bg);
     color: var(--color-blockquote-text);
-    border-radius: 0 8px 8px 0;
-    position: relative;
-    overflow: hidden;
-    line-height: 1.7;         // 优化引用块行高
-    
-    // 保留科技感装饰
-    &::before {
-      content: '"';
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 5em;
-      color: var(--color-primary);
-      opacity: 0.1;
-      font-family: Georgia, serif;
-    }
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    line-height: 1.7;
   }
   
   // 优化代码块样式以提高可读性
   pre {
-    margin: 1.9em 0;          // 增加代码块间距
+    margin: 1.8em 0;
     padding: 1.5em;
-    border-radius: 8px;
+    border-radius: 12px;
     background-color: var(--color-code-bg);
     position: relative;
     overflow-x: auto;
-    line-height: 1.5;          // 优化代码块行高
-    
-    // 保留科技感装饰
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, var(--color-primary), transparent);
-    }
+    line-height: 1.5;
     
     code {
-      font-family: 'Source Code Pro', Consolas, Monaco, monospace;
+      font-family: 'SF Mono', 'Source Code Pro', Consolas, Monaco, monospace;
       font-size: 0.9em;
       line-height: 1.6;
       color: var(--color-code-text);
     }
   }
   
-  // 优化表格样式，移除悬停效果
+  // 优化表格样式
   table {
     width: 100%;
-    margin: 1.9em 0;          // 增加表格间距
+    margin: 1.8em 0;
     border-collapse: collapse;
     border-spacing: 0;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
     
     th, td {
-      padding: 1em 1.2em;
+      padding: 0.9em 1.2em;
       border: 1px solid var(--color-border);
-      // transition: background-color 0.2s;
     }
     
     th {
       font-weight: 600;
-      background-color: var(--color-table-header-bg);
-      position: relative;
-      overflow: hidden;
+      background-color: var(--color-th-bg);
       
-      // 移除科技感装饰动画
       &::after {
         content: '';
         position: absolute;
@@ -429,62 +330,33 @@
 
 // 添加文章版权信息样式
 .post-copyright {
-  margin: 3em 0 0 0;
-  padding: 1.5em;
+  margin: 2.5em 0 0 0;
+  padding: 1.2em 1.4em;
   background: var(--color-blockquote-bg);
-  border-left: 4px solid var(--color-primary);
-  border-radius: 0 8px 8px 0;
+  border-radius: var(--radius-card);
   color: var(--color-blockquote-text);
   font-size: 0.95em;
-  position: relative;
-  overflow: hidden;
-  
-  // 添加科技感装饰
-  &::before {
-    content: '©';
-    position: absolute;
-    right: 10px;
-    bottom: 0;
-    font-size: 8em;
-    color: var(--color-primary);
-    opacity: 0.05;
-  }
 }
 
 // 添加文章导航样式
 .post-nav {
   display: flex;
   justify-content: space-between;
-  margin-top: 3em;
+  gap: 16px;
+  margin-top: 2.5em;
   
   .post-nav-item {
-    flex: 0 0 48%;
-    padding: 1.5em;
+    flex: 1;
+    padding: 1.2em 1.4em;
     background-color: var(--color-card-bg);
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    // transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    // 优化触摸体验
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s, transform 0.3s;
     touch-action: manipulation;
     
-    // 添加科技感装饰
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      width: 3px;
-      height: 100%;
-      background-color: var(--color-primary);
-    }
-    
-    &.prev::before {
-      left: 0;
-    }
-    
-    &.next::before {
-      right: 0;
+    &:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
     }
     
     .post-nav-label {
@@ -530,21 +402,9 @@
 
 // 暗色模式适配
 [data-theme="dark"] {
-  .post-content::after {
-    opacity: 0.4;
-  }
-  
   .post-body {
-    blockquote::before {
-      opacity: 0.05;
-    }
-    
-    pre:hover {
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    }
-    
     table {
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
     }
   }
 }
@@ -565,34 +425,33 @@
   padding: 1em 0;
 }
 
-// 代码块容器
+// 代码块容器（苹果风格）
 .highlight
-  background: #f6f8fa
-  border-radius: 6px
-  border: 1px solid #e1e4e8
-  margin: 1em 0
+  background: var(--color-code-bg)
+  border-radius: 12px
+  border: 1px solid var(--color-border)
+  margin: 1.4em 0
   overflow: auto
   padding: 1em
   position: relative
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace
+  font-family: "SF Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace
   font-size: 14px
   line-height: 1.5
-  transition: all 0.2s ease
 
   // 行号样式
   .gutter
     align-content:center
     padding:0
-    width: 3em // 设置固定宽度
-    min-width: 2.5em // 防止收缩
-    text-align: right // 行号右对齐
-    user-select: none // 禁止选择行号
+    width: 3em
+    min-width: 2.5em
+    text-align: right
+    user-select: none
     pre
       margin:0
       padding:1.0em
       text-align: center
-      color: #6a737d
-      border-right: 1px solid #e1e4e8
+      color: var(--color-text-light)
+      border-right: 1px solid var(--color-border)
       user-select: none
 
   // 代码内容样式
@@ -602,94 +461,72 @@
     pre
       margin:0
       padding:1.0em
-      color: #24292e
+      color: var(--color-text)
       overflow: visible
 
       // 语法高亮颜色
       .keyword
-        color: #d73a49  // 关键字红色
-      
+        color: #bf5af2  // 关键字紫色
       .string
-        color: #032f62  // 字符串深蓝
-      
+        color: #28a745  // 字符串绿色
       .comment
-        color: #6a737d  // 注释灰色
-      
+        color: var(--color-text-light)  // 注释灰色
       .title
-        color: #6f42c1  // 标题紫色
-      
+        color: #0071e3  // 标题蓝色
       .meta
-        color: #005cc5  // 元数据蓝色
+        color: #5856d6  // 元数据靛蓝
+      .number
+        color: #ff9500  // 数字橙色
+      .function
+        color: #0071e3  // 函数蓝色
 
 // 内联代码样式
 code:not([class])
-  background: rgba(27,31,35,.05)
-  border-radius: 3px
-  color: #24292e
-  font-size: 85%
+  background: var(--color-tag-bg)
+  border-radius: 6px
+  color: var(--color-text)
+  font-size: 0.9em
   margin: 0
   padding: .2em .4em
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace
+  font-family: "SF Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace
 
 // 复制按钮样式
 .copy-code-btn
   position: absolute
-  top: 8px
-  right: 8px
-  padding: 4px 8px
-  background: rgba(255,255,255,0.8)
-  border: 1px solid #e1e4e8
-  border-radius: 4px
+  top: 10px
+  right: 10px
+  padding: 5px 12px
+  background: var(--color-card-bg)
+  border: 1px solid var(--color-border)
+  border-radius: 8px
   cursor: pointer
   opacity: 0
   transition: opacity 0.2s
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace
   font-size: 12px
-  color: #24292e
+  color: var(--color-text-light)
 
   &:hover
-    background: #ffffff
-    border-color: #0366d6
-    color: #0366d6
+    color: var(--color-primary)
+    border-color: var(--color-primary)
 
 .highlight:hover .copy-code-btn
   opacity: 1
 
-// 暗黑模式适配 (VSCode 风格)
+// 暗黑模式适配（苹果深色）
 [data-theme="dark"]
-  .highlight
-    background: #1E1E1E // VSCode 暗色背景
-    border-color: #3c3c3c // 更柔和的边框
-
-    .gutter pre
-      color: #858585 // VSCode 行号颜色
-      border-right-color: #3c3c3c
-
-    .code pre
-      color: #D4D4D4 // VSCode 默认文本颜色
-      // VSCode 语法高亮
-      .keyword
-        color: #569CD6 // 关键字 - 蓝色
-      .string
-        color: #CE9178 // 字符串 - 橙色
-      .comment
-        color: #6A9955 // 注释 - 绿色
-      .title, .function
-        color: #DCDCAA // 函数/标题 - 黄色
-      .number
-        color: #B5CEA8 // 数字 - 浅绿
-      .params
-        color: #9CDCFE // 参数 - 浅蓝
-      .meta, .tag
-        color: #4EC9B0 // 元数据/标签 - 青色
-      .class_ .title
-        color: #4EC9B0
-
-  // 暗黑模式下的内联代码
-  code:not([class])
-    background: #333
-    color: #ddd
-    border: 1px solid #444
+  .code pre
+    .keyword
+      color: #bf5af2
+    .string
+      color: #30d158
+    .title, .function
+      color: #0a84ff
+    .number
+      color: #ff9f0a
+    .meta, .tag
+      color: #5e5ce6
+    .class_ .title
+      color: #0a84ff
 
   // 暗黑模式下的复制按钮
   .copy-code-btn
@@ -787,11 +624,12 @@ code:not([class])
   position: fixed;
   bottom: 30px;
   right: 30px;
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background-color: var(--color-primary);
-  color: white;
+  background-color: var(--color-card-bg);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -799,7 +637,7 @@ code:not([class])
   opacity: 0;
   transition: all 0.3s;
   transform: translateY(20px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
   z-index: 100;
   
   &.visible {
@@ -808,11 +646,69 @@ code:not([class])
   }
   
   &:hover {
-    transform: translateY(-5px);
-    background-color: var(--color-primary-dark);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
   }
   
   i {
-    font-size: 20px;
+    font-size: 18px;
+  }
+}
+
+// 正文宽度切换按钮
+.content-width-toggle {
+  position: fixed;
+  bottom: 84px;
+  right: 30px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-card-bg);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  z-index: 100;
+  transition: all 0.3s;
+  touch-action: manipulation;
+
+  .cw-label {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-primary);
+  }
+}
+
+// 宽度切换提示浮层
+.cw-toast {
+  position: fixed;
+  bottom: 140px;
+  right: 30px;
+  padding: 10px 18px;
+  background-color: var(--color-card-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card-hover);
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 101;
+  white-space: nowrap;
+
+  &.show {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

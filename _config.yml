@@ -24,7 +24,9 @@ profile:
   enable: true
   avatar: /img/avatar.png
   name: Dezeem
-  bio: 旷野上的追风少年
+  greeting: 👋 Hello, I'm
+  tagline: 旷野上的追风少年 · 记录技术成长与生活点滴
+  bio: 一个热爱编程、摄影与写作的开发者，相信持续学习的力量，愿与同路人分享沿途的风景与思考。
   social:
     github: https://github.com/dezeem
 
@@ -76,7 +78,10 @@ post:
   cover:
     enable: false
     # default: /images/default-cover.jpg
-  
+
+  # 正文内容宽度：narrow（窄，约 800px）/ medium（中）/ wide（宽，约 1000px）
+  content_width: wide
+
   # 阅读时间估计
   reading_time:
     enable: true

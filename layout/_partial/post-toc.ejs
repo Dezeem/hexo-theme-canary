@@ -1,14 +1,14 @@
-<% if (theme.toc.enable && page.toc !== false) { %>
-<div class="post-toc-wrapper">
-  <nav class="post-toc">
+<div class="post-toc-wrapper" id="post-toc-wrapper">
+  <nav class="post-toc" aria-label="<%= __('post.toc') %>">
     <div class="toc-header">
       <h3><%= __('post.toc') %></h3>
+      <span class="toc-progress" id="toc-progress" aria-hidden="true"></span>
     </div>
     <div class="toc-content">
       <%- toc(page.content, {
-        list_number: theme.toc.number,
-        max_depth: theme.toc.max_depth || 4,
-        min_depth: theme.toc.min_depth || 1,
+        list_number: tocConfig && tocConfig.number,
+        max_depth: (tocConfig && tocConfig.max_depth) || 4,
+        min_depth: (tocConfig && tocConfig.min_depth) || 1,
         class: 'toc',
         anchor_class: 'toc-link'
       }) %>
@@ -21,65 +21,3 @@
     </svg>
   </button>
 </div>
-
-<script>
-(function() {
-  const tocLinks = document.querySelectorAll('.toc-link');
-  const headers = document.querySelectorAll('.post-body h1, h2, h3, h4');
-  const returnTop = document.querySelector('.toc-return-top');
-  let headerHeight = 60; // 根据实际header高度调整
-
-  // 平滑滚动
-  tocLinks.forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        window.scrollTo({
-          top: target.offsetTop - headerHeight,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-
-  // 动态高亮
-  function updateActive() {
-    let currentActive = null;
-    const scrollY = window.scrollY + headerHeight;
-
-    headers.forEach(header => {
-      const headerTop = header.offsetTop;
-      if (scrollY >= headerTop - 100) {
-        currentActive = header.id;
-      }
-    });
-
-    tocLinks.forEach(link => {
-      link.parentElement.classList.toggle('active', 
-        link.getAttribute('href') === `#${currentActive}`);
-    });
-
-    returnTop.classList.toggle('visible', window.scrollY > 800);
-  }
-
-  // 性能优化
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        updateActive();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  });
-
-  // 返回顶部
-  returnTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-})();
-</script>
-</div>
-<% } %>

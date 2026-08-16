@@ -25,6 +25,7 @@ post:
   reading_time: Reading Time
   words: words
   minutes: min
+  back_to_top: Back to Top
 
 # Buttons
 button:
